@@ -240,3 +240,10 @@ Enhanced top 10 core tools with unique, non-templated, tool-specific technical v
 - [ ] **Activate Live AdSense Slot IDs**: Populate `ADSENSE_CONFIG.calculatorBelowResultsSlot` and `articleInFeedSlot` in `src/config/monetization.ts` once Google AdSense approves the site.
 - [ ] **E-Commerce Material Takeoff Affiliate Integration**: Populate `AFFILIATE_CONFIG` in `src/config/monetization.ts` once Amazon Associates / Home Depot / Lowe's (Impact.com) accounts are approved.
 
+---
+
+## 10. 🤖 Weekly Scheduled Ops Queue (Audited Dec 13, 2026)
+- [ ] **Priority 1 — Trim Remaining `223` Long `<title>` Tags (`> 65` chars)**: Systematically shorten non-journal page `<title>` strings to `<= 60` chars (starting with high-demand winter/structural calculators like `ac-cost`, `concrete-block-cmu`, `asphalt-shingles`, `baseboard-shoe-molding`, and `compound-miter`) to eliminate Google SERP truncation.
+- [ ] **Priority 2 — January Deep-Freeze Content & Tool Upgrade**: Add sub-freezing pipe insulation / heat-loss & winter COP lookup data (IECC R403.5 / IRC P2603.5 / ACCA Manual J) to relevant HVAC/plumbing tools (`mini-split-sizing`, `tankless-water-heater`, or one human-voiced January pipe-freeze dispatch).
+- [ ] **Priority 3 — Pre-AdSense Thin-Page & Overlap Sweep**: Audit `/guides/` and `/projects/` word counts and intent overlap to merge or deepen any remaining sub-450-word pages before requesting Google AdSense review.
+
