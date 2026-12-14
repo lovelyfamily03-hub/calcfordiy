@@ -53,5 +53,13 @@
 /projects/deep-well-submersible-pump /projects/well-pump-pressure-tank-replacement/ 301
 /projects/deep-well-submersible-pump/ /projects/well-pump-pressure-tank-replacement/ 301
 
-# 10. Standard sitemap alias
+# 10. Consolidated Overlapping Guides Redirects (Dec 13, 2026)
+/guides/how-much-tile-for-standard-shower /guides/how-much-tile-do-i-need-for-a-shower/ 301
+/guides/how-much-tile-for-standard-shower/ /guides/how-much-tile-do-i-need-for-a-shower/ 301
+/guides/tankless-water-heater-gas-pipe-size-btu /guides/tankless-water-heater-gas-line-size/ 301
+/guides/tankless-water-heater-gas-pipe-size-btu/ /guides/tankless-water-heater-gas-line-size/ 301
+/guides/header-span-tables-irc-r602-7 /guides/garage-door-header-size-span-table-irc-r602/ 301
+/guides/header-span-tables-irc-r602-7/ /guides/garage-door-header-size-span-table-irc-r602/ 301
+
+# 11. Standard sitemap alias
 /sitemap.xml /sitemap-index.xml 301

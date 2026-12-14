@@ -8,7 +8,7 @@ const {
   description,
   noindex = false,
   image = '/og-image.jpg',
-  imageAlt = 'CalcForDIY — 115 Free DIY Construction & Material Takeoff Calculators',
+  imageAlt = 'CalcForDIY — 116 Free DIY Construction & Material Takeoff Calculators',
   ogType = 'website',
 } = Astro.props;
 const pathname = Astro.url.pathname;
@@ -46,6 +46,7 @@ const absoluteImageUrl = image.startsWith('http') ? image : `https://calcfordiy.
   )}
   <title>{title}</title>
   <link rel="canonical" href={canonicalUrl} />
+  <link rel="alternate" type="application/rss+xml" title="CalcForDIY Field Journal RSS" href="https://calcfordiy.com/rss.xml" />
   
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-SK11L47SS5" is:inline></script>
@@ -141,7 +142,7 @@ const absoluteImageUrl = image.startsWith('http') ? image : `https://calcfordiy.
           <div class="flex flex-wrap items-center gap-3">
             <span class="flex items-center gap-1.5 font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              Last Verified: November 2026
+              Last Verified: December 2026
             </span>
             <span class="text-gray-300">•</span>
             <span>Formulas Verified Against <strong>IRC, NEC, IFGC, TCNA, NWFA &amp; IES Standards</strong></span>
@@ -216,7 +217,7 @@ const absoluteImageUrl = image.startsWith('http') ? image : `https://calcfordiy.
               <li><a href="/calculators/laminate-flooring/" class="hover:text-blue-600">Laminate Flooring</a></li>
               <li><a href="/calculators/concrete-slab/" class="hover:text-blue-600">Concrete Slab</a></li>
               <li><a href="/calculators/drywall/" class="hover:text-blue-600">Drywall</a></li>
-              <li><a href="/calculators/" class="text-blue-600 font-medium hover:underline">View all 115 calculators →</a></li>
+              <li><a href="/calculators/" class="text-blue-600 font-medium hover:underline">View all 116 calculators →</a></li>
             </ul>
           </div>
           <div>
@@ -236,6 +237,7 @@ const absoluteImageUrl = image.startsWith('http') ? image : `https://calcfordiy.
             <h3 class="font-semibold text-gray-900 mb-3">Resources</h3>
             <ul class="space-y-2">
               <li><a href="/journal/" class="hover:text-blue-600 font-semibold text-blue-700">The Field Journal</a></li>
+              <li><a href="/rss.xml" class="hover:text-blue-600">Journal RSS Feed</a></li>
               <li><a href="/projects/" class="hover:text-blue-600">Project Hubs</a></li>
               <li><a href="/guides/" class="hover:text-blue-600">DIY Guides</a></li>
               <li><a href="/guides/how-much-mulch-for-garden-beds/" class="hover:text-blue-600">Mulch Guide</a></li>
@@ -305,12 +307,15 @@ const absoluteImageUrl = image.startsWith('http') ? image : `https://calcfordiy.
         <div id="projectListItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
 
         <div class="p-4 border-t border-gray-200 bg-gray-50 space-y-2">
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="copyProjectListBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-3 rounded-lg text-xs transition-colors cursor-pointer">
-              📋 Copy Combined List
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="copyProjectListBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-2 rounded-lg text-xs transition-colors cursor-pointer">
+              📋 Copy List
             </button>
-            <button type="button" id="printProjectListBtn" class="w-full bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2.5 px-3 rounded-lg border border-gray-300 text-xs transition-colors cursor-pointer">
-              🖨️ Print Checklist
+            <button type="button" id="printProjectListBtn" class="w-full bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2.5 px-2 rounded-lg border border-gray-300 text-xs transition-colors cursor-pointer">
+              🖨️ Print
+            </button>
+            <button type="button" id="exportProjectCsvBtn" class="w-full bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2.5 px-2 rounded-lg border border-gray-300 text-xs transition-colors cursor-pointer">
+              ⬇️ CSV
             </button>
           </div>
           <button type="button" id="clearProjectListBtn" class="w-full text-[11px] text-gray-500 hover:text-red-600 font-medium py-1 transition-colors cursor-pointer">
@@ -525,6 +530,20 @@ const absoluteImageUrl = image.startsWith('http') ? image : `https://calcfordiy.
           };
         }
 
+        var REPO_CALC_KEY = 'calcfordiy_recent_calcs';
+        if (isCalcPage) {
+          try {
+            var h1Node = document.querySelector('main h1');
+            var calcName = h1Node ? h1Node.textContent.trim() : document.title.split('—')[0].split('|')[0].trim();
+            var rawRec = localStorage.getItem(REPO_CALC_KEY);
+            var recList = rawRec ? JSON.parse(rawRec) : [];
+            if (!Array.isArray(recList)) recList = [];
+            recList = recList.filter(function (x) { return x && x.href !== pathname; });
+            recList.unshift({ title: calcName, href: pathname });
+            localStorage.setItem(REPO_CALC_KEY, JSON.stringify(recList.slice(0, 5)));
+          } catch (e) {}
+        }
+
         // ── Cross-Calculator Saved Project List Store ────────────────────────
         function loadProjectList() {
           try {
@@ -591,15 +610,39 @@ const absoluteImageUrl = image.startsWith('http') ? image : `https://calcfordiy.
             card.appendChild(head);
 
             if (Array.isArray(entry.items) && entry.items.length > 0) {
+              var checkedArr = Array.isArray(entry.checked) ? entry.checked : [];
               var ul = document.createElement('ul');
-              ul.className = 'space-y-1 text-[11px] text-gray-700';
-              entry.items.forEach(function (it) {
+              ul.className = 'space-y-1.5 text-[11px] text-gray-700 mb-2.5';
+              entry.items.forEach(function (it, itemIdx) {
                 var li = document.createElement('li');
-                li.textContent = '• ' + it;
+                var lbl = document.createElement('label');
+                lbl.className = 'flex items-start gap-2 cursor-pointer select-none';
+                var cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.className = 'project-item-check mt-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer shrink-0';
+                cb.setAttribute('data-entry', String(idx));
+                cb.setAttribute('data-item', String(itemIdx));
+                var isChk = Boolean(checkedArr[itemIdx]);
+                cb.checked = isChk;
+                var span = document.createElement('span');
+                span.className = isChk ? 'line-through text-gray-400' : 'text-gray-700';
+                span.textContent = it;
+                lbl.appendChild(cb);
+                lbl.appendChild(span);
+                li.appendChild(lbl);
                 ul.appendChild(li);
               });
               card.appendChild(ul);
             }
+
+            var noteInput = document.createElement('input');
+            noteInput.type = 'text';
+            noteInput.className = 'project-entry-note w-full text-[11px] text-gray-700 bg-gray-50 border border-gray-200 rounded-md px-2.5 py-1 placeholder:text-gray-400 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:bg-white';
+            noteInput.placeholder = 'Add aisle note or budget (e.g. Bay #4, $140)...';
+            noteInput.value = entry.note || '';
+            noteInput.setAttribute('data-entry', String(idx));
+            card.appendChild(noteInput);
+
             container.appendChild(card);
           });
         }
@@ -613,15 +656,34 @@ const absoluteImageUrl = image.startsWith('http') ? image : `https://calcfordiy.
           list.forEach(function (entry, idx) {
             out.push('');
             out.push((idx + 1) + '. ' + entry.title);
-            (entry.items || []).forEach(function (it) {
-              out.push('   • ' + it);
+            var checkedArr = Array.isArray(entry.checked) ? entry.checked : [];
+            (entry.items || []).forEach(function (it, itemIdx) {
+              out.push('   ' + (checkedArr[itemIdx] ? '[x] ' : '[ ] ') + it);
             });
+            if (entry.note) out.push('   Note: ' + entry.note);
             out.push('   Link: ' + (entry.shareUrl || ('https://calcfordiy.com' + entry.path)));
           });
           out.push('');
           out.push('========================================');
           out.push('Generated on CalcForDIY.com — "Measure seven times, cut once."');
           return out.join('\n');
+        }
+
+        function buildCombinedProjectCsv() {
+          var list = loadProjectList();
+          var esc = function (v) {
+            return '"' + String(v || '').replace(/"/g, '""') + '"';
+          };
+          var rows = [['Calculator', 'Material / Line Item', 'Checked', 'Note', 'Estimate Link'].map(esc).join(',')];
+          list.forEach(function (entry) {
+            var checkedArr = Array.isArray(entry.checked) ? entry.checked : [];
+            var link = entry.shareUrl || ('https://calcfordiy.com' + entry.path);
+            var items = Array.isArray(entry.items) && entry.items.length > 0 ? entry.items : ['Saved Estimate'];
+            items.forEach(function (it, itemIdx) {
+              rows.push([entry.title, it, checkedArr[itemIdx] ? 'Yes' : 'No', entry.note || '', link].map(esc).join(','));
+            });
+          });
+          return rows.join('\r\n');
         }
 
         // Drawer controls
@@ -688,12 +750,19 @@ const absoluteImageUrl = image.startsWith('http') ? image : `https://calcfordiy.
               sec.appendChild(h2);
               var ul = document.createElement('ul');
               ul.className = 'text-sm space-y-1 ml-4';
-              (entry.items || []).forEach(function (it) {
+              var checkedArr = Array.isArray(entry.checked) ? entry.checked : [];
+              (entry.items || []).forEach(function (it, itemIdx) {
                 var li = document.createElement('li');
-                li.textContent = '□ ' + it;
+                li.textContent = (checkedArr[itemIdx] ? '☑ ' : '□ ') + it;
                 ul.appendChild(li);
               });
               sec.appendChild(ul);
+              if (entry.note) {
+                var noteP = document.createElement('p');
+                noteP.className = 'text-xs text-gray-600 mt-1.5 ml-4 italic';
+                noteP.textContent = 'Note: ' + entry.note;
+                sec.appendChild(noteP);
+              }
               printArea.appendChild(sec);
             });
 
@@ -715,6 +784,47 @@ const absoluteImageUrl = image.startsWith('http') ? image : `https://calcfordiy.
             saveProjectList([]);
           });
         }
+
+        var exportCsvBtn = document.getElementById('exportProjectCsvBtn');
+        if (exportCsvBtn) {
+          exportCsvBtn.addEventListener('click', function () {
+            var list = loadProjectList();
+            if (list.length === 0) return;
+            var csv = buildCombinedProjectCsv();
+            var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'calcfordiy-project-list.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          });
+        }
+
+        document.addEventListener('change', function (e) {
+          var cb = e.target.closest('.project-item-check');
+          if (cb) {
+            var ei = parseInt(cb.getAttribute('data-entry') || '-1', 10);
+            var ii = parseInt(cb.getAttribute('data-item') || '-1', 10);
+            var list = loadProjectList();
+            if (ei >= 0 && ei < list.length && ii >= 0) {
+              if (!Array.isArray(list[ei].checked)) list[ei].checked = [];
+              list[ei].checked[ii] = cb.checked;
+              saveProjectList(list);
+            }
+          }
+          var noteEl = e.target.closest('.project-entry-note');
+          if (noteEl) {
+            var ni = parseInt(noteEl.getAttribute('data-entry') || '-1', 10);
+            var listN = loadProjectList();
+            if (ni >= 0 && ni < listN.length) {
+              listN[ni].note = noteEl.value.trim();
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(listN)); } catch (err) {}
+            }
+          }
+        });
 
         document.addEventListener('click', function (e) {
           var rm = e.target.closest('.remove-project-item');

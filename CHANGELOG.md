@@ -4,6 +4,29 @@ Permanent change log tracking technical SEO, UX, E-E-A-T trust hardening, Field 
 
 ---
 
+## [2026-12-13] — Quality, Consolidation, UX Drawer & RSS Batch 1
+
+### 1. Eliminated All Remaining Calculator Instructional Boilerplate (`29` Calculators)
+- Replaced every remaining copy-pasted `"How to Use This Calculator"` `<ol>` block across `29` calculator pages in `src/pages/calculators/` (`attic-insulation`, `baseboard-shoe-molding`, `board-and-batten-siding`, `brick-calculator`, `concrete-block-cmu`, `concrete-footing`, `construction-fraction`, `deck-screws-hardware`, `deck-stain`, `deck-stair-railing`, `dricore-subfloor`, `drywall-primer-sealer`, `egress-window`, `epoxy-floor`, `extension-cord-drop`, `fence-stain`, `garage-door-header`, `ice-water-shield`, `lawn-overseeding`, `moisture-vapor-barrier`, `mortar-mix`, `osb-sheathing`, `pergola-lumber`, `retaining-wall-backfill`, `roof-sheathing`, `self-leveling-underlayment`, `soffit-fascia`, `trestlewood-siding-lumber`, `vinyl-plank-flooring`) with tool-specific numbered steps referencing real inputs, code thresholds, and outputs (`0` boilerplate matches remaining).
+
+### 2. Overlapping Guide Consolidation, Title Trimming & `301` Redirects
+- Merged `3` overlapping `/guides/` cannibalization pairs, updated all internal links site-wide, trimmed kept guide `<title>` tags `<= 60` chars, removed the `3` retired `.astro` files, and added `6` trailing/non-trailing-slash `301` rules to `public/_redirects`:
+  - `/guides/how-much-tile-for-standard-shower/` → `301` to `/guides/how-much-tile-do-i-need-for-a-shower/` (folded footprint sizing table into canonical guide)
+  - `/guides/tankless-water-heater-gas-pipe-size-btu/` → `301` to `/guides/tankless-water-heater-gas-line-size/` (`Tankless Gas Line Sizing (NFPA 54 Tables) | CalcForDIY`, folded 10–12 ft `1/2"` rule)
+  - `/guides/header-span-tables-irc-r602-7/` → `301` to `/guides/garage-door-header-size-span-table-irc-r602/` (`Header & Garage Door Span Tables (IRC R602.7) | CalcForDIY`, preserved framing cluster links)
+- Page count adjusted cleanly from `348` to `345` built pages (`344` sitemap URLs across `104` guides + `116` calculators + `93` projects + `21` journal dispatches + core pages + `404.html`).
+
+### 3. Date Normalization, Interactive Project List & Homepage Quick-Access UX
+- Normalized conflicting reviewer/verification dates in [AuthorReviewer.astro](file:///Users/minastirith/Documents/calcfordiy/src/components/AuthorReviewer.astro) and [Layout.astro](file:///Users/minastirith/Documents/calcfordiy/src/layouts/Layout.astro) (`Last Verified: December 2026`, corrected dynamic count label to `116 Calculators`).
+- Upgraded `#projectListDrawer` in [Layout.astro](file:///Users/minastirith/Documents/calcfordiy/src/layouts/Layout.astro) with persistent check-off boxes (`entry.checked`), inline editable per-entry notes (`entry.note`), updated plain-text/print formatting, and a 3-button action bar with one-click `⬇️ CSV` export (`#exportProjectCsvBtn` → `calcfordiy-project-list.csv`).
+- Added client-side `calcfordiy_recent_calcs` history tracking in [Layout.astro](file:///Users/minastirith/Documents/calcfordiy/src/layouts/Layout.astro) and hydrated `#heroRecentCalcs` chips above the fold in [index.astro](file:///Users/minastirith/Documents/calcfordiy/src/pages/index.astro).
+
+### 4. Static RSS 2.0 Feed & Image Audit
+- Added [rss.xml.ts](file:///Users/minastirith/Documents/calcfordiy/src/pages/rss.xml.ts) generating `/rss.xml` for all `21` Field Journal dispatches, wired `<link rel="alternate" type="application/rss+xml">` in `<head>`, and added `Journal RSS Feed` to the global footer in [Layout.astro](file:///Users/minastirith/Documents/calcfordiy/src/layouts/Layout.astro).
+- Benchmarked `sips` recompression on the `5` remaining `272–307 KB` progressive `mozjpeg` journal images; confirmed existing `mozjpeg` assets remain cleaner and smaller than `sips` outputs (`274 KB` at q40 vs `307 KB` mozjpeg q78), keeping originals untouched.
+
+---
+
 ## [2026-12-13] — Christmas Field Journal Dispatches #20 & #21
 
 ### 1. New Seasonal Field Investigations

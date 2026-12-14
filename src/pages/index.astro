@@ -1238,10 +1238,10 @@ const categories = [...new Set(calculators.map((c) => c.category))];
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
       <div>
         <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">Find a Free DIY Calculator</h2>
-        <p class="text-xs sm:text-sm text-slate-300">115 browser-based material takeoffs &amp; code tools — zero login, instant results.</p>
+        <p class="text-xs sm:text-sm text-slate-300">{calculators.length} browser-based material takeoffs &amp; code tools — zero login, instant results.</p>
       </div>
       <a href="/calculators/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-200 hover:text-white bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-lg transition-colors self-start md:self-auto shrink-0">
-        <span>Browse All 115 Tools</span>
+        <span>Browse All {calculators.length} Tools</span>
         <span>→</span>
       </a>
     </div>
@@ -1256,8 +1256,8 @@ const categories = [...new Set(calculators.map((c) => c.category))];
             type="search"
             id="heroCalcSearch"
             autocomplete="off"
-            placeholder="Search 115 tools (e.g. concrete slab, stair stringer, shower tile, EV charger)..."
-            aria-label="Quick search across all 115 DIY calculators"
+            placeholder={`Search ${calculators.length} tools (e.g. concrete slab, stair stringer, shower tile, EV charger)...`}
+            aria-label={`Quick search across all ${calculators.length} DIY calculators`}
             class="w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-xl bg-white text-gray-900 placeholder:text-gray-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-400 shadow-sm"
           />
         </div>
@@ -1280,6 +1280,7 @@ const categories = [...new Set(calculators.map((c) => c.category))];
       <a href="/calculators/tankless-water-heater/" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-blue-600 text-slate-100 hover:text-white text-xs font-medium transition-colors border border-white/10">Tankless Water Heater</a>
       <a href="/calculators/moisture-vapor-barrier/" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-blue-600 text-slate-100 hover:text-white text-xs font-medium transition-colors border border-white/10">Moisture Vapor Barrier</a>
     </div>
+    <div id="heroRecentCalcs" class="hidden mt-2.5 flex flex-wrap items-center gap-2"></div>
   </section>
 
   <!-- Lead Editorial Feature (Story of the Week) -->
@@ -1825,5 +1826,29 @@ const categories = [...new Set(calculators.map((c) => c.category))];
         dropdown.classList.add("hidden");
       }
     });
+
+    var recentContainer = document.getElementById("heroRecentCalcs");
+    if (recentContainer) {
+      try {
+        var recentList = JSON.parse(localStorage.getItem("calcfordiy_recent_calcs") || "[]");
+        if (Array.isArray(recentList) && recentList.length > 0) {
+          recentContainer.textContent = "";
+          var label = document.createElement("span");
+          label.className = "text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1";
+          label.textContent = "Recent:";
+          recentContainer.appendChild(label);
+
+          recentList.slice(0, 5).forEach(function (item) {
+            if (!item || typeof item.url !== "string" || item.url.charAt(0) !== "/") return;
+            var link = document.createElement("a");
+            link.href = item.url;
+            link.className = "px-2.5 py-0.5 rounded-full bg-blue-500/20 hover:bg-blue-600 text-blue-100 hover:text-white text-[11px] font-medium transition-colors border border-blue-400/30";
+            link.textContent = item.title || item.url;
+            recentContainer.appendChild(link);
+          });
+          recentContainer.classList.remove("hidden");
+        }
+      } catch (e) {}
+    }
   });
 </script>

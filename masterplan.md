@@ -26,9 +26,9 @@
 ## CURRENT STATUS & 100-CALCULATOR GOAL
 - **Live site:** calcfordiy.com
 - **Stack:** Astro + Tailwind, Cloudflare Pages, GitHub
-- **Total Pages Live:** 348 static pages built (347 URLs in `sitemap-0.xml` + `404.html`)
+- **Total Pages Live:** 345 static pages built (344 URLs in `sitemap-0.xml` + `404.html`, plus `/rss.xml`)
 - **Calculators live:** 116 calculators live (Target of 100 Calculators ACHIEVED & SURPASSED ✅)
-- **SEO Guides live:** 107 guides (`src/pages/guides/`)
+- **SEO Guides live:** 104 guides (`src/pages/guides/`, after consolidating 3 overlapping pairs on Dec 13)
 - **Project Workflow Hubs live:** 93 consolidated hubs (`src/pages/projects/`, after merging 7 overlapping pairs on Nov 25)
 - **Field Journal Case Studies live:** 21 in-depth case studies with on-site photography (`src/pages/journal/`)
 - **AdSense Status:** All 4 phases of Hardened E-E-A-T Quality Plan deployed. 0 broken links verified across all 167 HTML pages. AdSense crawl buffer elapsed. Site is 100% READY for dashboard resubmission ("Request Review").
@@ -39,7 +39,7 @@
 
 ## 🏆 COMPETITIVE MOATS & DIFFERENTIATORS
 
-- `[x]` **Status**: Wave 4 Expansion Complete (116 Live Interactive Calculators + 93 Project Workflow Hubs + 107 SEO Guides + 21 Journal Case Studies).
+- `[x]` **Status**: Wave 4 Expansion Complete (116 Live Interactive Calculators + 93 Project Workflow Hubs + 104 Consolidated SEO Guides + 21 Journal Case Studies).
 - `[x]` **Moat 1: Dynamic SVG Visual Cut & Layout Diagrams** — 15 live interactive vector diagrams (Stair Stringers, Miter Saw Protractor, Retaining Wall, Paver Layers, Rebar Grid, Framing Studs).
 - `[x]` **Moat 2: One-Click `📋 Copy Shopping List` Button** — Global clipboard handler auto-injecting formatted material takeoffs into results cards.
 - `[x]` **Moat 3: Dual "DIY Material Cost" vs "Contractor Installed Cost" Toggle** — Light cost estimator benchmarking DIY material prices against turnkey contractor quotes with regional multipliers (COMPLETE ✅).
@@ -230,7 +230,9 @@ Target: **78 Live Tools → 100 Flagship Calculators** (+22 New Tools)
 - `[x]` GA4 engagement event tracking (`calculator_used`, `calculate_button_click`, `copy_shopping_list`, `page_helpful`, `save_project_estimate`, `share_estimate_link`)
 - `[x]` Live SVG cut diagram (55 calculators including Stair Stringers, Miter Saw, Retaining Wall, Paver Layers, Rebar Grid, Framing Studs)
 - `[x]` One-click `📋 Copy Shopping List`, `➕ Save to Project List`, and `🔗 Share Estimate Link` (URL `?c_*` hydration) on calculator results
-- `[x]` Cross-calculator saved `"My Project Shopping List"` drawer (`localStorage['calcfordiy_project_list']`) in `Layout.astro`
+- `[x]` Cross-calculator saved `"My Project Shopping List"` drawer (`localStorage['calcfordiy_project_list']`) with interactive checkboxes, persistent notes, and one-click CSV export in `Layout.astro`
+- `[x]` Client-side `calcfordiy_recent_calcs` tracking & `#heroRecentCalcs` homepage quick-resume bar
+- `[x]` Static Field Journal RSS 2.0 feed (`/rss.xml`) + `<link rel="alternate" type="application/rss+xml">` discovery
 - `[x]` Dual "DIY Material Cost" vs "Contractor Installed Cost" benchmark cards
 - `[x]` Project Workflow Hubs across `93` consolidated `/projects/` workflows
 - `[x]` Collapsible `Metric ⇄ Imperial` quick converter (`m, cm, m², m³, L ⇄ ft, in, sq ft, cu yd, gal`) inside calculator top strip

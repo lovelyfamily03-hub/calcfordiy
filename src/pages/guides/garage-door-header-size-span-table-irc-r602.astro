@@ -8,8 +8,8 @@ import HelpfulFeedback from '../../components/HelpfulFeedback.astro';
 ---
 
 <Layout
-  title="Garage Door Header Size & Span Table (IRC R602.7) | CalcForDIY"
-  description="Master structural engineering guide: garage door header sizing tables, IRC R602.7 span limits, single vs double car doors, LVL engineered wood, and bearing rules."
+  title="Header & Garage Door Span Tables (IRC R602.7) | CalcForDIY"
+  description="Master structural header sizing for exterior doors, windows, and garage openings: IRC Table R602.7 spans for double 2x6–2x12 lumber, engineered LVL beams, and jack studs."
 >
 
   <script type="application/ld+json" is:inline>
@@ -118,27 +118,39 @@ import HelpfulFeedback from '../../components/HelpfulFeedback.astro';
       <table class="w-full text-sm text-left border border-slate-200 rounded-lg">
         <thead class="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
           <tr>
-            <th class="py-3 px-4">Clear Span Opening</th>
-            <th class="py-3 px-4">Roof Span &le; 24 Ft</th>
-            <th class="py-3 px-4">Roof Span &le; 32 Ft</th>
-            <th class="py-3 px-4">Jack Studs (Trimmers)</th>
+            <th class="py-3 px-4">Door / Window / Garage Opening</th>
+            <th class="py-3 px-4">Roof Only (&le; 28–32 Ft)</th>
+            <th class="py-3 px-4">Roof + 1 Center Floor</th>
+            <th class="py-3 px-4">Required Jack Studs</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-200 text-slate-700">
           <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">8 Feet (Single Car)</td>
-            <td class="py-3 px-4 font-mono text-sky-700 font-bold">Double 2x10</td>
-            <td class="py-3 px-4 font-mono text-sky-700 font-bold">Double 2x12</td>
+            <td class="py-3 px-4 font-semibold text-slate-900">Double 2&times;6 (3'–4' Doors/Windows)</td>
+            <td class="py-3 px-4 font-mono text-sky-700 font-bold">Up to 4'-8"</td>
+            <td class="py-3 px-4 font-mono text-sky-700 font-bold">Up to 3'-1"</td>
             <td class="py-3 px-4">1 Jack Stud (1.5-in bearing)</td>
           </tr>
           <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">9 Feet (Wide Single)</td>
-            <td class="py-3 px-4 font-mono text-sky-700 font-bold">Double 2x12</td>
-            <td class="py-3 px-4 font-mono text-sky-700 font-bold">Triple 2x10</td>
-            <td class="py-3 px-4">1 Jack Stud (1.5-in bearing)</td>
+            <td class="py-3 px-4 font-semibold text-slate-900">Double 2&times;8 (5'–6' Patio Windows)</td>
+            <td class="py-3 px-4 font-mono text-sky-700 font-bold">Up to 5'-9"</td>
+            <td class="py-3 px-4 font-mono text-sky-700 font-bold">Up to 3'-9"</td>
+            <td class="py-3 px-4">1–2 Jack Studs</td>
           </tr>
           <tr>
-            <td class="py-3 px-4 font-semibold text-slate-900">10 Feet (Max Dimensional)</td>
+            <td class="py-3 px-4 font-semibold text-slate-900">8 Ft Single Car (Double 2x10 / 2x12)</td>
+            <td class="py-3 px-4 font-mono text-sky-700 font-bold">Double 2x10 / 2x12</td>
+            <td class="py-3 px-4 font-mono text-sky-700 font-bold">2x12 or LVL (&gt;5'-2")</td>
+            <td class="py-3 px-4">2 Jack Studs (3.0-in bearing)</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-slate-900">9 Ft Wide Single Garage</td>
+            <td class="py-3 px-4 font-mono text-sky-700 font-bold">Double 2x12 / Triple 2x10</td>
+            <td class="py-3 px-4 text-red-600 font-bold">Requires LVL</td>
+            <td class="py-3 px-4">2 Jack Studs (3.0-in bearing)</td>
+          </tr>
+          <tr>
+            <td class="py-3 px-4 font-semibold text-slate-900">10 Feet (Max Dimensional Wood)</td>
             <td class="py-3 px-4 font-mono text-sky-700 font-bold">Triple 2x12</td>
             <td class="py-3 px-4 text-red-600 font-bold">Exceeds Dimensional Wood</td>
             <td class="py-3 px-4 font-bold text-amber-700">2 Jack Studs (3.0-in bearing)</td>
@@ -242,8 +254,26 @@ import HelpfulFeedback from '../../components/HelpfulFeedback.astro';
     reviewerName="CalcForDIY Engineering Reference"
     reviewerRole="Licensed Professional Structural Engineer"
     codeStandard="IRC Section R602.7 &amp; APA Form EWS R260"
-    lastUpdated="September 2026"
+    lastUpdated="December 2026"
   />
+
+  <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 mb-8 not-prose">
+    <h2 class="text-lg font-semibold text-gray-900 mb-4">Related Framing Workflows &amp; Calculators</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <a href="/calculators/garage-door-header/" class="block bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-400 hover:shadow-sm transition-all">
+        <div class="font-medium text-gray-900 text-sm">Header Span Calculator →</div>
+        <div class="text-xs text-gray-500 mt-1">Interactive sizing for sawn lumber vs. engineered LVL beams.</div>
+      </a>
+      <a href="/projects/detached-garage-framing/" class="block bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-400 hover:shadow-sm transition-all">
+        <div class="font-medium text-gray-900 text-sm">Detached Garage Framing Hub →</div>
+        <div class="text-xs text-gray-500 mt-1">Full 4-step workflow for 16-ft door headers and 2×6 walls.</div>
+      </a>
+      <a href="/guides/how-many-studs-for-a-wall/" class="block bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-400 hover:shadow-sm transition-all">
+        <div class="font-medium text-gray-900 text-sm">Stud Estimating Guide →</div>
+        <div class="text-xs text-gray-500 mt-1">How to calculate king, jack, and cripple stud counts.</div>
+      </a>
+    </div>
+  </div>
 
   <!-- Helpful Feedback Box -->
   <HelpfulFeedback />
