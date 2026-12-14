@@ -105,7 +105,9 @@
 - [x] `"How Many Bags of Concrete for a Sonotube (8, 10, 12, 16 In)?"` (`/guides/how-many-bags-of-concrete-for-sonotube`)
 - [x] `"How Deep Should a Gravel Driveway Be? (3-Layer Guide)"` (`/guides/how-deep-should-a-gravel-driveway-be`)
 
-### 📰 Field Journal Dispatches (`/journal/` - COMPLETE ✅ 19 Live Dispatches with Photos)
+### 📰 Field Journal Dispatches (`/journal/` - COMPLETE ✅ 21 Live Dispatches with Photos)
+- [x] `"The Smoldering 9-Foot Fraser Fir: Why Seven Daisy-Chained Incandescent Strands Tripped a Living Room AFCI Breaker (UL 588 & NEC 210.12)"` (`/journal/christmas-tree-lights-incandescent-heat-ul-588-nec-210/`)
+- [x] `"The Christmas Eve Flue Fire: Why Burning 32% Moisture \"Seasoned\" Oak Turned a Chimney Into Stage-3 Glazed Creosote (NFPA 211 & CSIA Physics)"` (`/journal/christmas-eve-chimney-creosote-wet-firewood-nfpa-211/`)
 - [x] `"The Thanksgiving Cold Shower: Why a 199,000 BTU Tankless Water Heater Starved on a 1/2-Inch Gas Line (and Hit the 42°F Groundwater Wall)"` (`/journal/tankless-water-heater-gas-starvation-winter-groundwater-ifgc/`)
 - [x] `"Why Outdoor Christmas Lights Trip GFCI Outlets and Melt Splitters: NEC 590, Wet-Cover Leakage, and the 16 AWG Cord Trap"` (`/journal/outdoor-christmas-lights-gfci-overload-nec-590/`)
 - [x] `"The Conduit Heat Trap: Why Bundling Six Romex Cables Inside Spray Foam Melted Insulation Jackets"` (`/journal/the-conduit-heat-trap-spray-foam-romex-derating/`)

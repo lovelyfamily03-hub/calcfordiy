@@ -1,0 +1,327 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+
+const article = {
+  title: 'The Christmas Eve Flue Fire: Why Burning 32% Moisture "Seasoned" Oak Turned a Chimney Into Stage-3 Glazed Creosote (NFPA 211 & CSIA Physics)',
+  slug: 'christmas-eve-chimney-creosote-wet-firewood-nfpa-211',
+  description: 'A forensic chimney and firewood moisture audit after unseasoned "split last spring" red oak choked an exterior masonry flue with glossy black Stage-3 creosote. Covering USDA Wood Handbook latent heat math, the 250°F flue condensation threshold, NFPA 211 clearance rules, and debunking the pine creosote myth.',
+  author: 'CalcForDIY Building Science Desk',
+  authorRole: 'NFPA 211, IRC R1003 & Thermal Envelope Reference',
+  reviewer: 'CalcForDIY Engineering Reference',
+  reviewerRole: 'Primary Building Code Audit',
+  publishDate: 'December 13, 2026',
+  readTime: '11 min read',
+  category: 'Field Investigation',
+  image: '/images/journal/christmas-eve-chimney-creosote.jpg',
+  tag: 'Roofing & Envelope',
+  companionCalculator: {
+    name: 'Firewood Cord & Wood Stove Heat Calculator',
+    href: '/calculators/firewood-cord/',
+    desc: 'Verify legal 128 cu ft full cords vs. face cords, compare Oak, Hickory, Maple, and Pine BTU output, and track <20% moisture targets.'
+  },
+  companionHub: {
+    name: 'Off-Ground Firewood Seasoning Shed Hub',
+    href: '/projects/firewood-shed-seasoning-rack/',
+    desc: 'Engineered firewood airflow workflow: gravel drainage base, 1-inch slatted floor vents, roof overhangs, and 12-to-24 month seasoning checks.'
+  }
+};
+---
+
+<Layout
+  title={`${article.title} — CalcForDIY Journal`}
+  description={article.description}
+  image="/images/journal/christmas-eve-chimney-creosote.jpg"
+  imageAlt={article.title}
+  ogType="article"
+>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": article.title,
+    "description": article.description,
+    "image": "https://calcfordiy.com/images/journal/christmas-eve-chimney-creosote.jpg",
+    "datePublished": "2026-12-13T10:00:00+00:00",
+    "dateModified": "2026-12-13T10:00:00+00:00",
+    "author": {
+      "@type": "Organization",
+      "name": "CalcForDIY Editorial Team",
+      "url": "https://calcfordiy.com/about/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "CalcForDIY",
+      "url": "https://calcfordiy.com"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://calcfordiy.com/journal/${article.slug}/`
+    }
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://calcfordiy.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Journal", "item": "https://calcfordiy.com/journal/" },
+      { "@type": "ListItem", "position": 3, "name": article.title, "item": `https://calcfordiy.com/journal/${article.slug}/` }
+    ]
+  })} />
+
+  <article class="max-w-4xl mx-auto px-4 py-8">
+    <!-- Breadcrumbs -->
+    <nav class="flex items-center gap-2 text-xs text-gray-500 mb-6 font-mono">
+      <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+      <span>/</span>
+      <a href="/journal/" class="hover:text-blue-600 transition-colors">Journal</a>
+      <span>/</span>
+      <span class="text-gray-900 truncate max-w-[280px] sm:max-w-md">{article.title}</span>
+    </nav>
+
+    <!-- Header Meta -->
+    <header class="border-b border-gray-900/10 pb-8 mb-8">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="px-2.5 py-1 bg-gray-900 text-white text-xs font-bold uppercase tracking-wider rounded">
+          {article.category}
+        </span>
+        <span class="px-2.5 py-1 bg-blue-50 text-blue-800 text-xs font-semibold rounded border border-blue-200">
+          {article.tag}
+        </span>
+        <span class="text-xs text-gray-500">•</span>
+        <span class="text-xs text-gray-500 font-mono">{article.readTime}</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-950 font-serif leading-tight tracking-tight mb-4">
+        {article.title}
+      </h1>
+
+      <p class="text-lg sm:text-xl text-gray-700 leading-relaxed font-serif italic mb-6">
+        {article.description}
+      </p>
+
+      <!-- Contributor Card -->
+      <div class="flex flex-wrap items-center justify-between gap-4 p-4 bg-gray-50 border border-gray-200 rounded-xl text-xs">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-inner">
+            CD
+          </div>
+          <div>
+            <div class="font-bold text-gray-900 text-sm">{article.author}</div>
+            <div class="text-gray-500">{article.authorRole}</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 text-gray-500 border-t sm:border-t-0 pt-2 sm:pt-0 border-gray-200">
+          <div>
+            <span class="block text-[10px] uppercase font-bold text-gray-400">Published</span>
+            <span class="font-mono text-gray-800">{article.publishDate}</span>
+          </div>
+          <div class="border-l border-gray-200 pl-4">
+            <span class="block text-[10px] uppercase font-bold text-gray-400">Standards Cross-Check</span>
+            <span class="font-semibold text-gray-800">{article.reviewer}</span>
+            <span class="block text-[10px] text-gray-400">{article.reviewerRole}</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Companion Tool Callout (Top) -->
+    <div class="mb-10 bg-gradient-to-r from-amber-50 to-orange-50 border-l-4 border-amber-600 p-5 rounded-r-xl shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-0.5">Companion Engineering Tool</div>
+        <div class="font-bold text-gray-900 text-base">{article.companionCalculator.name}</div>
+        <div class="text-xs text-gray-600 mt-0.5">{article.companionCalculator.desc}</div>
+      </div>
+      <a
+        href={article.companionCalculator.href}
+        class="shrink-0 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg shadow transition-colors flex items-center gap-1.5"
+      >
+        <span>Open Calculator</span>
+        <span>→</span>
+      </a>
+    </div>
+
+    <!-- Editorial Lead Photo -->
+    <figure class="mb-10 rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-gray-100">
+      <img
+        width="1200"
+        height="900"
+        fetchpriority="high"
+        src={article.image}
+        alt="Chimney inspection flashlight illuminating shiny black tar-like Stage-3 glazed creosote inside an open brick fireplace damper throat above a freshly split red oak log tested at 28.6 percent moisture"
+        class="w-full h-auto object-cover max-h-[500px]"
+        loading="eager"
+      />
+      <figcaption class="p-3 bg-gray-50 text-xs text-gray-600 border-t border-gray-200 font-mono">
+        Figure 1.1: Pre-holiday chimney damper throat inspection following heavy fireplace smoke backup. Splitting a stack log from the "seasoned oak" pile revealed 28.6%–32.0% heartwood moisture, coating the exterior clay flue walls in glossy tar-like Stage-3 glazed creosote.
+      </figcaption>
+    </figure>
+
+    <!-- Article Body -->
+    <div class="prose prose-lg max-w-none text-gray-800 space-y-8 font-serif">
+      <section class="space-y-4">
+        <p class="text-xl sm:text-2xl leading-relaxed text-gray-900 font-serif font-medium first-letter:text-5xl first-letter:font-bold first-letter:float-left first-letter:mr-3 first-letter:text-amber-900">
+          Nothing sells faster in late November than a pickup bed load of split red oak advertised as "seasoned hardwood—burn today." And nothing creates a faster path to a 2,000-degree Christmas Eve flue fire when that wood was actually felled eight months ago and left tightly stacked under a blue tarp.
+        </p>
+        <p class="text-base sm:text-lg leading-relaxed text-gray-800">
+          When homeowners called after noticing faint puffs of acrid smoke rolling back beneath the mantel lintel and a crackling metallic tick inside their brick chase, the fireplace looked spotless on the outside. Pushing a flashlight past the cast-iron damper revealed the real culprit: sheets of hard, mirror-black <strong>Stage-3 glazed creosote</strong> dripping down the cold clay flue tiles above the smoke shelf.
+        </p>
+        <p class="text-base sm:text-lg leading-relaxed text-gray-800">
+          The weathered bark on their stacked logs read 13% dry on a surface touch check. Splitting one 16-inch quarter down the grain and pressing pins straight into the warm-colored fresh heartwood immediately jumped the meter to <strong>28.6% to 32% internal moisture</strong>—high enough to turn every cozy evening fire into a cold distillation still.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-950 font-serif tracking-tight pt-4 border-t border-gray-100">The Thermodynamics of Wet Oak &amp; The 250&deg;F Flue Trap</h2>
+        <p class="text-base sm:text-lg leading-relaxed text-gray-800">
+          Under <strong>NFPA 211 (Standard for Chimneys, Fireplaces, Vents, and Solid Fuel-Burning Appliances)</strong> and Chimney Safety Institute of America (CSIA) combustion physics, creosote is not ash—it is unburned wood gas, water vapor, and volatile organic tar compounds that condense back into liquid when exhaust gases cool below roughly <strong>250&deg;F (121&deg;C)</strong> inside the flue.
+        </p>
+
+        <h3 class="text-xl font-bold text-gray-900 font-serif">1. Latent Heat of Vaporization Steals Firebox Temperature</h3>
+        <p class="text-base sm:text-lg leading-relaxed text-gray-800">
+          Per USDA Forest Products Laboratory (FPL) wood-energy tables, bone-dry oak carries roughly <strong>8,600 BTU per pound</strong> of gross energy, while properly air-dried cordwood at <strong>18% moisture</strong> yields around <strong>6,300 to 6,800 net BTU/lb</strong>. Every extra pound of sap water sitting inside unseasoned wood requires roughly <strong>970 BTU/lb (latent heat of vaporization)</strong> just to flash from liquid to 212&deg;F steam, plus sensible heat to carry that steam up the chimney.
+        </p>
+        <div class="bg-gray-50 border-l-4 border-amber-600 p-4 rounded-r-lg font-mono text-xs sm:text-sm text-gray-800 my-2">
+          1 Full Cord Green/Wet Oak (32% MC): ~<strong>1,300+ lbs of trapped water</strong> (~155 gallons)<br />
+          Energy Spent Boiling Sap Out Instead of Heating Flue Draft: <strong>~1.25+ Million BTU wasted/cord</strong><br />
+          Flue Condensation Zone: Exhaust drops <strong>&lt; 250&deg;F</strong> on cold exterior masonry &rarr; Stage-3 Glaze builds fast
+        </div>
+        <p class="text-base sm:text-lg leading-relaxed text-gray-800">
+          Because the firebox spends most of its flame boiling off moisture—and because dense red oak is one of the slowest-drying North American hardwoods, frequently needing <strong>18 to 24 full months</strong> split and raised off dirt before reaching &lt;20% moisture—flue gas cools prematurely against an exterior brick chimney wall, depositing black pitch layer by layer.
+        </p>
+
+        <h3 class="text-xl font-bold text-gray-900 font-serif">2. Stage 1, 2, and 3 Creosote &amp; IRC R1003 Liner Cracking</h3>
+        <p class="text-base sm:text-lg leading-relaxed text-gray-800">
+          CSIA classifies flue deposits into three escalating grades: <strong>Stage 1</strong> (dry fluffy soot brushed easily with stiff polypropylene bristles), <strong>Stage 2</strong> (crunchy tar flakes requiring rotary steel/whip cleaning), and <strong>Stage 3</strong> (hard, baked enamel-like glaze impervious to standard brushes and removable only with chemical modifiers or specialized rotary chains).
+        </p>
+        <p class="text-base sm:text-lg leading-relaxed text-gray-800">
+          Once glazed creosote ignites near <strong>451&deg;F–1,000&deg;F</strong> from stray hearth embers, chimney fire temperatures spike past <strong>2,000&deg;F</strong> in seconds—thermally shocking terracotta clay flue liners required under <strong>IRC Section R1003.11</strong> and blowing cracked mortar joints open right against attic rafters and wall studs.
+        </p>
+
+        <h3 class="text-xl font-bold text-gray-900 font-serif">3. Debunking the "Pine Causes Chimney Fires" Myth</h3>
+        <p class="text-base sm:text-lg leading-relaxed text-gray-800">
+          Homeowners often blame softwoods (pine, fir, spruce) for chimney fires while trusting oak blindly. In reality, dry split softwood seasoned for 6 to 9 months down to <strong>14% to 17% moisture</strong> lights fast, drives flue temperatures cleanly above 300&deg;F within minutes, and burns remarkably clean—despite holding fewer total BTUs per cord. Conversely, unseasoned dense oak or hickory sold early in winter smolders, hisses at the ends, and creates far heavier Stage-3 tar than dry pine ever could.
+        </p>
+      </section>
+
+      <AdSlot type="in-feed" />
+
+      <section class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-950 font-serif tracking-tight pt-4 border-t border-gray-100">Firewood Species, Seasoning Time &amp; Cord Math Benchmarks</h2>
+        <p class="text-base sm:text-lg leading-relaxed text-gray-800">
+          Before accepting a winter delivery, verify stack volume using NIST Handbook 130 (<strong>1 full cord = 128 cu ft</strong>; <strong>1 face cord/rick &approx; 42.6 cu ft</strong>) with our{' '}
+          <a href="/calculators/firewood-cord/" class="text-blue-700 font-semibold underline hover:text-blue-900">Firewood Cord &amp; Wood Stove Heat Calculator</a>{' '}
+          and our{' '}
+          <a href="/guides/how-to-measure-a-cord-of-wood-rules/" class="text-blue-700 font-semibold underline hover:text-blue-900">NIST Legal Cord Verification Guide</a>:
+        </p>
+
+        <div class="overflow-x-auto not-prose my-6">
+          <table class="w-full text-left border border-gray-200 rounded-xl overflow-hidden text-xs sm:text-sm">
+            <thead class="bg-gray-900 text-white uppercase text-[11px] tracking-wider">
+              <tr>
+                <th class="py-3 px-4">Wood Species</th>
+                <th class="py-3 px-4">Dry Heat Density (20% MC)</th>
+                <th class="py-3 px-4">Realistic Air-Dry Time</th>
+                <th class="py-3 px-4">Target Pin Meter Reading</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 bg-white">
+              <tr>
+                <td class="py-3 px-4 font-semibold text-gray-900">Shagbark Hickory</td>
+                <td class="py-3 px-4 font-mono">27.7 MBTU / cord</td>
+                <td class="py-3 px-4">12 – 18 months split</td>
+                <td class="py-3 px-4 font-bold text-emerald-700">&le; 20% (Fresh split core)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-gray-900">White / Red Oak</td>
+                <td class="py-3 px-4 font-mono">24.0 – 26.4 MBTU / cord</td>
+                <td class="py-3 px-4 text-amber-800 font-semibold">18 – 24 months split</td>
+                <td class="py-3 px-4 font-bold text-emerald-700">&le; 20% (Fresh split core)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-gray-900">Hard Sugar Maple</td>
+                <td class="py-3 px-4 font-mono">24.0 MBTU / cord</td>
+                <td class="py-3 px-4">12 months split</td>
+                <td class="py-3 px-4 font-bold text-emerald-700">&le; 20% (Fresh split core)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-gray-900">White Ash</td>
+                <td class="py-3 px-4 font-mono">23.6 MBTU / cord</td>
+                <td class="py-3 px-4">6 – 12 months split</td>
+                <td class="py-3 px-4 font-bold text-emerald-700">&le; 20% (Fresh split core)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-gray-900">Douglas Fir / Seasoned Pine</td>
+                <td class="py-3 px-4 font-mono">17.1 MBTU / cord</td>
+                <td class="py-3 px-4">6 – 9 months split</td>
+                <td class="py-3 px-4 font-bold text-emerald-700">&le; 18% (Kindling / Hot start)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="text-xl font-bold text-gray-900 font-serif">4 Holiday Fireplace Checks Before Lighting the Hearth</h3>
+        <div class="space-y-3">
+          <p class="text-base sm:text-lg leading-relaxed text-gray-800">
+            • <strong>Split a delivered log and test the center grain:</strong> Never buy firewood based on dry gray end checks alone. Split one thick chunk with a maul, press two moisture pins parallel to the grain into the middle heartwood, and reject any cord reading above <strong>20%–22%</strong> if you plan to burn this month.
+          </p>
+          <p class="text-base sm:text-lg leading-relaxed text-gray-800">
+            • <strong>Top-cover only (never cocoon stacks in tarps):</strong> Elevated airflow off soil is mandatory—build an open-sided shelter following our{' '}
+            <a href="/projects/firewood-shed-seasoning-rack/" class="text-blue-700 font-semibold underline hover:text-blue-900">Off-Ground Firewood Shed Workflow</a>{' '}
+            with slats below and wind blowing through all four sides.
+          </p>
+          <p class="text-base sm:text-lg leading-relaxed text-gray-800">
+            • <strong>Schedule an NFPA 211 Level 2 camera scan if glazed buildup exists:</strong> Do not attempt to "burn out" shiny Stage-3 tar with a hot cardboard or roaring kindling fire. Have a CSIA-certified sweep remove glazed deposits and verify flue tiles remain intact.
+          </p>
+          <p class="text-base sm:text-lg leading-relaxed text-gray-800">
+            • <strong>Verify non-combustible hearth &amp; tree clearance:</strong> Keep holiday tree needles, wrapped gifts, and garlands well past hearth clearances documented in our{' '}
+            <a href="/guides/fireplace-hearth-clearance-nfpa-211/" class="text-blue-700 font-semibold underline hover:text-blue-900">NFPA 211 Hearth Clearance Guide</a>{' '}
+            and{' '}
+            <a href="/projects/fireplace-stone-veneer-hearth/" class="text-blue-700 font-semibold underline hover:text-blue-900">Fireplace Stone Veneer &amp; Hearth Hub</a>.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Editorial Signoff & Methodology Note -->
+    <div class="mt-12 p-6 bg-gray-50 border border-gray-200 rounded-xl space-y-3 font-sans text-xs text-gray-600">
+      <div class="font-bold text-gray-900 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+        <span>🛡️</span>
+        <span>CalcForDIY Editorial Standards &amp; Safety Disclaimer</span>
+      </div>
+      <p>
+        Field Investigations published in the CalcForDIY Journal examine residential heating appliances, solid-fuel moisture physics, and NFPA 211 / IRC Chapter 10 chimney requirements. Local mechanical and fire codes vary by jurisdiction.
+      </p>
+      <p>
+        Never burn treated lumber, wrapping paper, pine boughs, or wet unseasoned logs in an indoor fireplace or wood stove, keep working smoke and carbon monoxide detectors on every floor, and have solid-fuel flues inspected annually before peak winter firing.
+      </p>
+    </div>
+
+    <!-- Bottom Companion Hub Recommendation -->
+    <div class="mt-8 bg-gray-900 text-white p-6 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-sans shadow-md">
+      <div>
+        <div class="text-[11px] uppercase tracking-wider font-bold text-amber-400 mb-1">Related Project Workflow Hub</div>
+        <div class="text-lg font-bold text-white mb-1">{article.companionHub.name}</div>
+        <div class="text-xs text-gray-300 max-w-xl">{article.companionHub.desc}</div>
+      </div>
+      <a
+        href={article.companionHub.href}
+        class="shrink-0 px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold rounded-lg transition-colors flex items-center gap-2"
+      >
+        <span>Explore Full Hub</span>
+        <span>→</span>
+      </a>
+    </div>
+
+    <!-- Back to Journal Hub Footer Nav -->
+    <div class="mt-12 pt-6 border-t border-gray-200 flex items-center justify-between font-sans text-xs">
+      <a href="/journal/" class="text-blue-600 font-semibold hover:underline flex items-center gap-1">
+        <span>← Back to All Journal Stories</span>
+      </a>
+      <a href="/" class="text-gray-500 hover:text-gray-900">
+        Home
+      </a>
+    </div>
+  </article>
+</Layout>

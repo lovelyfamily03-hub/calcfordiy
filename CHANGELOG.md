@@ -4,6 +4,18 @@ Permanent change log tracking technical SEO, UX, E-E-A-T trust hardening, Field 
 
 ---
 
+## [2026-12-13] — Christmas Field Journal Dispatches #20 & #21
+
+### 1. New Seasonal Field Investigations
+- **Dispatch #20 ([christmas-tree-lights-incandescent-heat-ul-588-nec-210.astro](file:///Users/minastirith/Documents/calcfordiy/src/pages/journal/christmas-tree-lights-incandescent-heat-ul-588-nec-210.astro))**: *The Smoldering 9-Foot Fraser Fir: Why Seven Daisy-Chained Incandescent Strands Tripped a Living Room AFCI Breaker (UL 588 & NEC 210.12)* — covers UL 588 `210W`/`1.75A` lead-cord limits on `22 AWG` SPT-1 wire, NIST dry-tree flashover heat (`~975 BTU/hr` vs `~115 BTU/hr` 5mm LEDs), Combination AFCI arc signatures, comparison table, and custom inspection photo (`public/images/journal/christmas-tree-ul588-overload.jpg`, `1200×900`, `229,556` bytes).
+- **Dispatch #21 ([christmas-eve-chimney-creosote-wet-firewood-nfpa-211.astro](file:///Users/minastirith/Documents/calcfordiy/src/pages/journal/christmas-eve-chimney-creosote-wet-firewood-nfpa-211.astro))**: *The Christmas Eve Flue Fire: Why Burning 32% Moisture "Seasoned" Oak Turned a Chimney Into Stage-3 Glazed Creosote (NFPA 211 & CSIA Physics)* — covers USDA Wood Handbook `970 BTU/lb` latent heat loss, the `<250°F` chimney condensation threshold, IRC R1003.11 / CSIA Stage 1–3 creosote physics, oak vs seasoned pine burn myths, species seasoning table, and custom inspection photo (`public/images/journal/christmas-eve-chimney-creosote.jpg`, `1200×900`, `227,654` bytes).
+
+### 2. Reciprocal Cluster Wiring & Title Polish
+- Promoted Dispatch #20 to lead featured slot on [index.astro](file:///Users/minastirith/Documents/calcfordiy/src/pages/index.astro) and [journal/index.astro](file:///Users/minastirith/Documents/calcfordiy/src/pages/journal/index.astro) (updated Journal masthead to `Volume 1 • Issue 5 • December 2026`).
+- Wired reciprocal callouts/links across [christmas-tree-lights.astro](file:///Users/minastirith/Documents/calcfordiy/src/pages/calculators/christmas-tree-lights.astro) (also trimmed `<title>` to `55` chars), [exterior-holiday-lighting-safe-wiring.astro](file:///Users/minastirith/Documents/calcfordiy/src/pages/projects/exterior-holiday-lighting-safe-wiring.astro), [firewood-cord.astro](file:///Users/minastirith/Documents/calcfordiy/src/pages/calculators/firewood-cord.astro), [firewood-shed-seasoning-rack.astro](file:///Users/minastirith/Documents/calcfordiy/src/pages/projects/firewood-shed-seasoning-rack.astro), and [fireplace-stone-veneer-hearth.astro](file:///Users/minastirith/Documents/calcfordiy/src/pages/projects/fireplace-stone-veneer-hearth.astro).
+
+---
+
 ## [2026-11-25] — GSC Query-Driven SEO Sweep, Duplicate Consolidation & IndexNow
 
 ### 1. GSC Active Query Upgrades (`10` Calculators Enhanced + `11` Titles Trimmed `<= 60` Chars)
