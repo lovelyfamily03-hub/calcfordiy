@@ -240,6 +240,7 @@ Target: **78 Live Tools → 100 Flagship Calculators** (+22 New Tools)
 - `[ ]` "Email my results"
 - `[ ]` Dark mode toggle
 - `[x]` IndexNow protocol (`public/bcc69aeaeb73878d6444700e094c23bf.txt` + `scripts/indexnow-ping.mjs`) for automated Bing/DuckDuckGo/IndexNow pings
+- `[x]` Editorial natural-headline standard (`AGENTS.md` + `21` rewritten Field Journal titles preserving slugs) & twice-weekly scheduled audit/publish automation loop (`Mon 10:00 AM` audit, `Thu 10:00 AM` build/publish)
 
 ---
 

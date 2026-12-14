@@ -4,6 +4,17 @@ Permanent change log tracking technical SEO, UX, E-E-A-T trust hardening, Field 
 
 ---
 
+## [2026-12-13] — Human Field Journal Headlines & Autonomous Operations Setup
+
+### 1. Eliminated Repetitive Field Journal Title Formulas (`21` Dispatches)
+- Rewrote all `21` Field Journal dispatch titles across `src/pages/journal/*.astro`, [journal/index.astro](file:///Users/minastirith/Documents/calcfordiy/src/pages/journal/index.astro), [index.astro](file:///Users/minastirith/Documents/calcfordiy/src/pages/index.astro), [rss.xml.ts](file:///Users/minastirith/Documents/calcfordiy/src/pages/rss.xml.ts), [firewood-cord.astro](file:///Users/minastirith/Documents/calcfordiy/src/pages/calculators/firewood-cord.astro), and [christmas-tree-lights.astro](file:///Users/minastirith/Documents/calcfordiy/src/pages/calculators/christmas-tree-lights.astro), replacing the `"The [Noun]: Why..."` colon-split formula with varied, human-sounding trade headlines while preserving all canonical URL slugs (`0` redirects needed).
+
+### 2. Editorial Guardrails & Scheduled Weekly Ops
+- Added a **Natural, Human Headlines (No Copy/Paste Templates)** rule to [AGENTS.md](file:///Users/minastirith/Documents/calcfordiy/AGENTS.md) so future updates avoid copy/paste headline formulas.
+- Configured two recurring weekly automations (`CalcForDIY Weekly Health & SEO Audit` on Mondays at 10:00 AM `America/Denver`, and `CalcForDIY Weekly Build & Publish` on Thursdays at 10:00 AM `America/Denver`) focused on live health audits, AdSense readiness, seasonal research, calculator improvements, and at most one human-voiced addition per week.
+
+---
+
 ## [2026-12-13] — Quality, Consolidation, UX Drawer & RSS Batch 1
 
 ### 1. Eliminated All Remaining Calculator Instructional Boilerplate (`29` Calculators)

@@ -32,3 +32,4 @@ Consult these guides before working on related tasks:
   2. `src/pages/calculators/index.astro` (The calculators directory page)
   Failure to update both files will result in the calculator being hidden from the user.
 - **Calculator Content Structure:** Every calculator page MUST include a "How to Use This Calculator" section containing an ordered list (`<ol>`) of instructions. This is critical for SEO and user experience.
+- **Natural, Human Headlines (No Copy/Paste Templates):** Never reuse mechanical title patterns such as `"The [Dramatic Noun]: Why..."` or stack consecutive colon-split headlines across Field Journal dispatches, guides, or calculators. Vary sentence structures (plain job-site observations, practical questions, direct lessons learned) so titles read like an experienced trade editor writing for DIYers, stay faithful to verified figures in the article, and keep `<title>` readable in search results.
