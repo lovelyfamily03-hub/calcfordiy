@@ -4,6 +4,17 @@ Permanent change log tracking technical SEO, UX, E-E-A-T trust hardening, Field 
 
 ---
 
+## [2026-12-17] — Cold-Climate Heat Pump Upgrade (`mini-split-sizing.astro`)
+
+### 1. Winter Heating Derating, Thermal Balance SVG & AHRI/NEEP Lookup Table
+- Upgraded [mini-split-sizing.astro](file:///Users/minastirith/Documents/calcfordiy/src/pages/calculators/mini-split-sizing.astro) ahead of peak January cold-climate demand (Category **(a)** calculator upgrade):
+  - **Title Trim**: Shortened `<title>` from `73` to `57` characters (`Mini-Split Sizing Calculator — Heat Pump BTU | CalcForDIY`) while preserving `Layout.astro` RSMeans cost benchmark matching.
+  - **Cold-Climate Sizing Inputs & Quick Room Presets**: Added `winterDesignTemp` (`47°F` / `17°F` / `5°F` / `-5°F` across IECC Zones 1–8), `unitTier` (`Cold-Climate NEEP ccASHP` vs `Standard Inverter`), and 4 one-click room presets (`12×12 Bedroom`, `20×20 Living Room`, `24×24 Garage Workshop`, `28×24 Bonus Room`).
+  - **Live SVG Heating Output vs. Room Load Curve**: Added auto-scaled `<svg>` plotting heating capacity vs. room heat loss from `47°F` to `-5°F`, highlighting the active winter design temperature and exact **Thermal Balance Point (°F)** alongside a dashed comparison curve for the alternate compressor tier.
+  - **AHRI 210/240 & NEEP ccASHP Reference Table + E-E-A-T Components**: Added a `47°F / 17°F / 5°F` capacity & COP derating lookup table (`COP >= 1.75 @ 5°F`), updated `FAQPage` JSON-LD, added `<FieldNote>`, `<CostlyMistakes>`, updated `<AuthorReviewer>` (`December 2026`), and wired `<RelatedGuidesProjects>` to `/projects/mini-split-installation/` and `/guides/mini-split-vacuum-micron-gauge/` plus `/guides/dual-fuel-heat-pump-vs-gas-furnace-cost/`.
+
+---
+
 ## [2026-12-13] — Human Field Journal Headlines & Autonomous Operations Setup
 
 ### 1. Eliminated Repetitive Field Journal Title Formulas (`21` Dispatches)

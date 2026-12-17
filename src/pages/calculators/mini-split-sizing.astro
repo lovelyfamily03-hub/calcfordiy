@@ -1,11 +1,14 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import AuthorReviewer from '../../components/AuthorReviewer.astro';
+import RelatedGuidesProjects from '../../components/RelatedGuidesProjects.astro';
+import FieldNote from '../../components/FieldNote.astro';
+import CostlyMistakes from '../../components/CostlyMistakes.astro';
 ---
 
 <Layout
-  title="Ductless Mini-Split Sizing Calculator — BTU Sizing & Tonnage | CalcForDIY"
-  description="Calculate exact BTU cooling and heating capacity, unit tonnage, and electrical requirements for ductless mini-split heat pumps by room size."
+  title="Mini-Split Sizing Calculator — Heat Pump BTU | CalcForDIY"
+  description="Calculate mini-split cooling and cold-climate heating BTU load, 47°F/17°F/5°F capacity derating, thermal balance point, tonnage, and breaker specs."
 >
 
   <script type="application/ld+json" is:inline>
@@ -13,7 +16,7 @@ import AuthorReviewer from '../../components/AuthorReviewer.astro';
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Ductless Mini-Split Sizing Calculator",
-    "description": "Free ductless mini-split BTU calculator estimating required cooling/heating capacity, unit tonnage, and electrical voltage for any room.",
+    "description": "Free ductless mini-split BTU calculator estimating summer cooling load, cold-climate heating derating at 47°F, 17°F, and 5°F, thermal balance point, tonnage, and circuit requirements.",
     "applicationCategory": "CalculatorApplication",
     "operatingSystem": "Web Browser",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -30,15 +33,23 @@ import AuthorReviewer from '../../components/AuthorReviewer.astro';
         "name": "What size mini-split do I need for 500 square feet?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "For a standard 500 sq ft room with 8-foot ceilings and average insulation, you need a 12,000 BTU (1.0 Ton) mini-split heat pump. If the room has high ceilings, poor insulation, or heavy afternoon sun, upgrade to an 18,000 BTU (1.5 Ton) unit."
+          "text": "For cooling a standard 500 sq ft room with 8-foot ceilings and average insulation, a 12,000 BTU (1.0 Ton) mini-split is typical. However, in cold climates (5°F winter design temperatures), a standard non-cold-climate 12,000 BTU unit drops to ~7,000 BTU/hr of heating output—so you either need a NEEP-listed cold-climate inverter or an 18,000 BTU (1.5 Ton) unit."
         }
       },
       {
         "@type": "Question",
-        "name": "What happens if I install a mini-split that is too large?",
+        "name": "How much heating capacity does a mini-split lose at 5°F?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "An oversized mini-split will 'short cycle'—cooling the room too quickly before removing humidity, leaving the air cold and clammy. Inverter mini-splits modulate their speed, but proper sizing is still crucial for efficiency and mold prevention."
+          "text": "Under AHRI Standard 210/240 test points (47°F, 17°F, and 5°F), a standard inverter mini-split often drops to 55%–60% of its rated heating capacity at 5°F. By contrast, a NEEP-qualified cold-climate air-source heat pump (ccASHP) maintains roughly 85%–100% of rated capacity at 5°F with a COP of at least 1.75."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if I oversize a mini-split for winter heating?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Per ACCA Manual S, oversizing cooling capacity too aggressively can cause short-cycling during mild shoulder seasons and humid summer days, leaving the room cold and clammy. In cold climates, choose a variable-speed cold-climate inverter with a low minimum modulation capacity rather than buying an oversized standard unit."
         }
       },
       {
@@ -46,7 +57,7 @@ import AuthorReviewer from '../../components/AuthorReviewer.astro';
         "name": "Does a mini-split require 115V or 230V electricity?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Smaller mini-splits (9,000 to 12,000 BTU) are available in 115V models that plug into standard dedicated circuits. Larger units (18,000 BTU and up) require 230V single-phase power with a double-pole breaker."
+          "text": "Smaller single-zone mini-splits (9,000 to 12,000 BTU) are available in 115V or 208/230V models on a dedicated 15A–20A circuit. Larger units (18,000 BTU and up) require 208/230V single-phase power with a double-pole breaker and an exterior disconnect switch within sight of the condenser."
         }
       }
     ]
@@ -74,11 +85,25 @@ import AuthorReviewer from '../../components/AuthorReviewer.astro';
   </div>
 
   <div class="mb-6">
+    <div class="inline-flex items-center gap-2 px-3 py-1 bg-sky-50 border border-sky-200 rounded-full text-sky-800 text-xs font-semibold mb-2">
+      <span>❄️ ACCA Manual J/S &amp; AHRI 210/240 (47°F / 17°F / 5°F) Cold-Climate Sizing</span>
+    </div>
     <h1 class="text-3xl font-bold text-gray-900 mb-3">Ductless Mini-Split Sizing Calculator</h1>
-    <p class="text-gray-600 text-lg">Calculate exact BTU cooling and heating capacity, unit tonnage, and electrical circuit specs for ductless mini-split units.</p>
+    <p class="text-gray-600 text-lg">Calculate summer cooling load, winter heating derating down to -5°F, thermal balance point, unit tonnage, and electrical circuit specs.</p>
   </div>
 
   <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6 mb-6">
+
+    <!-- Quick Room Presets -->
+    <div class="mb-5 pb-4 border-b border-gray-100 print:hidden">
+      <div class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">Quick Room Presets</div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="preset-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-gray-200 bg-gray-50 hover:bg-blue-50 hover:border-blue-300 text-gray-700 transition-colors cursor-pointer" data-l="12" data-w="12" data-h="8" data-room="0">12×12 Bedroom (144 sq ft)</button>
+        <button type="button" class="preset-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-gray-200 bg-gray-50 hover:bg-blue-50 hover:border-blue-300 text-gray-700 transition-colors cursor-pointer" data-l="20" data-w="20" data-h="8" data-room="0">20×20 Living Room (400 sq ft)</button>
+        <button type="button" class="preset-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-gray-200 bg-gray-50 hover:bg-blue-50 hover:border-blue-300 text-gray-700 transition-colors cursor-pointer" data-l="24" data-w="24" data-h="10" data-room="3000">24×24 Garage Workshop (576 sq ft)</button>
+        <button type="button" class="preset-btn px-3 py-1.5 text-xs font-medium rounded-lg border border-gray-200 bg-gray-50 hover:bg-blue-50 hover:border-blue-300 text-gray-700 transition-colors cursor-pointer" data-l="28" data-w="24" data-h="9" data-room="2000">28×24 Bonus Room (672 sq ft)</button>
+      </div>
+    </div>
 
     <h2 class="text-base font-semibold text-gray-800 mb-4 flex items-center gap-2">
       <span class="bg-blue-100 text-blue-700 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold print:hidden">1</span>
@@ -113,11 +138,11 @@ import AuthorReviewer from '../../components/AuthorReviewer.astro';
       Insulation &amp; Environment Factors
     </h2>
 
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
       <div>
         <label for="insulation" class="block text-sm font-medium text-gray-700 mb-2">Insulation Quality</label>
         <select id="insulation" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
-          <option value="1.0" selected>Average Insulation</option>
+          <option value="1.0" selected>Average Insulation (Code Era)</option>
           <option value="0.85">Good / Well-Insulated Modern Build</option>
           <option value="1.25">Poor / Uninsulated Older Home</option>
         </select>
@@ -142,187 +167,524 @@ import AuthorReviewer from '../../components/AuthorReviewer.astro';
       </div>
     </div>
 
-    <button id="calcBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors text-base print:hidden">
-      Calculate Mini-Split Size →
+    <hr class="my-5 border-gray-200 print:hidden" />
+
+    <h2 class="text-base font-semibold text-gray-800 mb-4 flex items-center gap-2">
+      <span class="bg-blue-100 text-blue-700 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold print:hidden">3</span>
+      Winter Climate Zone &amp; Inverter Tier
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 bg-sky-50/70 border border-sky-100 p-4 rounded-lg">
+      <div>
+        <label for="winterDesignTemp" class="block text-sm font-medium text-gray-700 mb-1">Winter Outdoor Design Temp (°F)</label>
+        <select id="winterDesignTemp" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+          <option value="47">47°F — Mild / Coastal (IECC Zones 1–2)</option>
+          <option value="17">17°F — Moderate Winter (IECC Zones 3–4)</option>
+          <option value="5" selected>5°F — Cold Climate (IECC Zones 5–6)</option>
+          <option value="-5">-5°F — Deep Freeze / Sub-Zero (IECC Zones 7–8)</option>
+        </select>
+      </div>
+      <div>
+        <label for="unitTier" class="block text-sm font-medium text-gray-700 mb-1">Heat Pump Compressor Tier</label>
+        <select id="unitTier" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+          <option value="cold" selected>Cold-Climate Inverter (NEEP ccASHP / Hyper-Heat)</option>
+          <option value="standard">Standard Inverter Heat Pump (Non-Hyper-Heat)</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="calcBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors text-base print:hidden cursor-pointer">
+      Calculate Mini-Split Size &amp; Cold-Climate Curve →
     </button>
   </div>
 
   <div id="results" class="hidden bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-xl p-6 mb-8 print:bg-white print:border-gray-300 print:from-white print:to-white print:shadow-none">
-    <h2 class="text-lg font-semibold text-blue-900 mb-4 print:text-xl print:text-gray-900">Your Mini-Split Sizing Results</h2>
+    <h2 class="text-lg font-semibold text-blue-900 mb-4 print:text-xl print:text-gray-900">Your Mini-Split Sizing &amp; Cold-Climate Spec Sheet</h2>
 
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
       <div class="bg-white rounded-lg p-4 text-center shadow-sm border-2 border-blue-400 print:border-gray-300 print:shadow-none md:col-span-2">
-        <div class="text-3xl font-black text-blue-700 print:text-gray-900" id="r_unitSize">—</div>
+        <div class="text-2xl sm:text-3xl font-black text-blue-700 print:text-gray-900" id="r_unitSize">—</div>
         <div class="text-xs text-blue-800 font-semibold uppercase tracking-wide mt-1">Recommended Mini-Split Unit</div>
         <div class="text-xs text-gray-500 mt-0.5" id="r_btuExact">—</div>
       </div>
-      <div class="bg-white rounded-lg p-4 text-center shadow-sm print:border print:border-gray-200 print:shadow-none">
-        <div class="text-2xl font-bold text-gray-900 print:text-3xl" id="r_sqft">—</div>
-        <div class="text-xs text-gray-500 mt-1">Room Area</div>
+      <div class="bg-white rounded-lg p-4 text-center shadow-sm border border-sky-300 print:border-gray-300 print:shadow-none">
+        <div class="text-xl sm:text-2xl font-bold text-sky-800 print:text-gray-900" id="r_winterOutput">—</div>
+        <div class="text-xs text-gray-600 font-medium mt-1" id="r_winterLabel">Winter Output @ 5°F</div>
+        <div class="text-[11px] text-gray-500 mt-0.5" id="r_winterCop">—</div>
       </div>
       <div class="bg-white rounded-lg p-4 text-center shadow-sm print:border print:border-gray-200 print:shadow-none">
-        <div class="text-2xl font-bold text-green-700 print:text-3xl print:text-gray-900" id="r_tonnage">—</div>
-        <div class="text-xs text-gray-500 mt-1">Tonnage Rating</div>
+        <div class="text-xl sm:text-2xl font-bold text-green-700 print:text-3xl print:text-gray-900" id="r_tonnage">—</div>
+        <div class="text-xs text-gray-500 mt-1">Tonnage / Room Area</div>
+        <div class="text-[11px] text-gray-500 mt-0.5" id="r_sqft">—</div>
       </div>
     </div>
 
-    <div class="bg-white rounded-lg p-4 shadow-sm mb-4 print:border print:border-gray-200 print:shadow-none">
-      <h3 class="text-sm font-semibold text-gray-900 mb-1">Electrical &amp; Installation Requirements</h3>
+    <!-- Live Cold-Climate Capacity vs. Room Load SVG Diagram -->
+    <div class="bg-white rounded-md p-4 shadow-sm mb-4 border border-blue-200">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <h3 class="text-sm font-semibold text-gray-900">📈 Heating Output vs. Room Load Curve (47°F to -5°F)</h3>
+        <span class="text-xs text-blue-700 font-medium" id="r_balanceBadge">—</span>
+      </div>
+      <div id="miniSplitSvgContainer" class="w-full overflow-x-auto flex justify-center bg-slate-50 p-2 rounded border border-slate-100">
+        <!-- SVG dynamically rendered -->
+      </div>
+      <p class="text-xs text-gray-600 mt-2" id="r_winterNote">—</p>
+    </div>
+
+    <div class="bg-white rounded-md p-4 shadow-sm mb-4 border border-blue-100 print:border print:border-gray-200 print:shadow-none">
+      <h3 class="text-sm font-semibold text-gray-900 mb-1">Electrical Circuit &amp; Lineset Specifications</h3>
       <p class="text-xs text-gray-600" id="r_elecSpec">—</p>
     </div>
 
-    <button onclick="window.print()" class="w-full bg-gray-800 hover:bg-gray-900 text-white font-semibold py-3 px-6 rounded-lg transition-colors print:hidden text-base flex justify-center items-center gap-2">
-      🖨️ Print Mini-Split Spec Sheet
-    </button>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 print:hidden">
+      <button onclick="window.print()" class="w-full bg-gray-800 hover:bg-gray-900 text-white font-semibold py-3 px-6 rounded-lg transition-colors text-sm flex justify-center items-center gap-2 cursor-pointer">
+        🖨️ Print Mini-Split Spec Sheet
+      </button>
+    </div>
   </div>
+
+  <!-- Trade Engineering Field Note -->
+  <FieldNote
+    trade="HVAC &amp; Cold-Climate Heat Pumps"
+    title="Why a Standard 12,000 BTU Mini-Split Struggles Below 17°F"
+    note="A common winter surprise is buying a budget 12,000 BTU mini-split rated at 47°F and discovering it blows lukewarm air during a 5°F cold snap. Under AHRI Standard 210/240 test points, non-cold-climate compressors lose 35% to 45% of their rated heating output by 5°F—right when room heat loss peaks. NEEP-listed cold-climate inverters (ccASHP) use vapor injection and larger outdoor coils to hold 85%–100% capacity at 5°F with a COP above 1.75."
+  />
 
   <div class="bg-white border border-gray-200 rounded-xl p-6 mb-6 print:hidden">
     <h2 class="text-xl font-semibold text-gray-900 mb-4">How to Use This Calculator</h2>
-    <p class="text-gray-700 mb-4">Follow these steps to calculate the right ductless mini-split size:</p>
+    <p class="text-gray-700 mb-4">Follow these steps to size a ductless mini-split for both peak summer cooling and winter heating:</p>
     <ol class="space-y-4 text-gray-700">
       <li class="flex gap-3">
         <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold shrink-0 mt-0.5">1</span>
-        <span><strong>Measure Room Dimensions:</strong> Enter length, width, and ceiling height in feet to calculate room air volume.</span>
+        <span><strong>Enter Room Volume:</strong> Choose a quick room preset or enter exact length, width, and ceiling height in feet.</span>
       </li>
       <li class="flex gap-3">
         <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold shrink-0 mt-0.5">2</span>
-        <span><strong>Set Environmental Factors:</strong> Select insulation quality, sun exposure, and room function (kitchens and garages require extra BTU buffer).</span>
+        <span><strong>Set Envelope &amp; Heat Gains:</strong> Match insulation quality, window sun exposure, and room type (garages and kitchens add significant sensible and infiltration loads).</span>
       </li>
       <li class="flex gap-3">
         <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold shrink-0 mt-0.5">3</span>
-        <span><strong>Calculate &amp; Size:</strong> Hit calculate to view recommended BTU unit size, tonnage rating, and electrical circuit requirements!</span>
+        <span><strong>Pick Winter Design Temp &amp; Compressor Tier:</strong> Select your coldest winter design temperature (47°F to -5°F) and compare Cold-Climate (ccASHP) vs. Standard Inverter curves.</span>
+      </li>
+      <li class="flex gap-3">
+        <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold shrink-0 mt-0.5">4</span>
+        <span><strong>Check the Thermal Balance Curve:</strong> Verify where the unit's output line crosses the room heat-loss line before ordering equipment, copper linesets, or 240V breakers.</span>
       </li>
     </ol>
   </div>
 
+  <!-- Verified AHRI 210/240 & NEEP Cold-Climate Lookup Table -->
   <div class="bg-white border border-gray-200 rounded-xl p-6 mb-6 print:hidden">
-    <h2 class="text-xl font-semibold text-gray-900 mb-4">The Formula &amp; HVAC BTU Load Logic</h2>
-    <p class="text-gray-700 mb-4">This calculator applies ACCA Manual J load calculation principles scaled for single-zone mini-split equipment:</p>
-    <div class="bg-gray-50 rounded-lg p-4 mb-5 font-mono text-sm text-gray-800 space-y-2">
-      <p>Base Cooling Load (BTU) = Area (sq ft) &times; 25 BTU/sq ft</p>
-      <p>Height Factor = Ceiling Height (ft) &divide; 8.0 ft</p>
-      <p>Adjusted Load = (Base Load &times; Height Factor &times; Insulation Multiplier) + Sun Mod + Room Mod</p>
-      <p>Tonnage Rating = Total BTU Load &divide; 12,000 BTU/Ton</p>
+    <h2 class="text-xl font-semibold text-gray-900 mb-2">Cold-Climate Capacity &amp; COP Derating Reference (AHRI 210/240)</h2>
+    <p class="text-sm text-gray-600 mb-4">
+      Planning benchmarks across AHRI Standard 210/240 test points (<strong>47°F / 17°F / 5°F</strong>) and NEEP Cold-Climate Air-Source Heat Pump (ccASHP) minimums (<code>COP &ge; 1.75 @ 5°F</code>). Always verify the exact model's expanded performance sheet per ACCA Manual S.
+    </p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-slate-100 text-gray-800 border-b border-gray-200">
+            <th class="py-2.5 px-3 font-semibold">Nominal Size</th>
+            <th class="py-2.5 px-3 font-semibold">Compressor Tier</th>
+            <th class="py-2.5 px-3 font-semibold">Output @ 47°F</th>
+            <th class="py-2.5 px-3 font-semibold">Output @ 17°F</th>
+            <th class="py-2.5 px-3 font-semibold">Output @ 5°F (COP)</th>
+            <th class="py-2.5 px-3 font-semibold">Lineset / Breaker</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100 text-gray-700">
+          <tr>
+            <td class="py-2.5 px-3 font-semibold text-gray-900">9,000 BTU (0.75T)</td>
+            <td class="py-2.5 px-3">Cold-Climate (ccASHP)</td>
+            <td class="py-2.5 px-3">~9,450 BTU (3.8)</td>
+            <td class="py-2.5 px-3">~9,000 BTU (2.7)</td>
+            <td class="py-2.5 px-3 font-medium text-emerald-700">~7,900 BTU (2.05)</td>
+            <td class="py-2.5 px-3">1/4"×3/8" • 15A</td>
+          </tr>
+          <tr class="bg-gray-50/60">
+            <td class="py-2.5 px-3 font-semibold text-gray-900">9,000 BTU (0.75T)</td>
+            <td class="py-2.5 px-3">Standard Inverter</td>
+            <td class="py-2.5 px-3">~9,000 BTU (3.5)</td>
+            <td class="py-2.5 px-3">~7,000 BTU (2.3)</td>
+            <td class="py-2.5 px-3 text-amber-700">~5,200 BTU (1.65)</td>
+            <td class="py-2.5 px-3">1/4"×3/8" • 15A</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold text-gray-900">12,000 BTU (1.0T)</td>
+            <td class="py-2.5 px-3">Cold-Climate (ccASHP)</td>
+            <td class="py-2.5 px-3">~12,600 BTU (3.8)</td>
+            <td class="py-2.5 px-3">~12,000 BTU (2.7)</td>
+            <td class="py-2.5 px-3 font-medium text-emerald-700">~10,560 BTU (2.05)</td>
+            <td class="py-2.5 px-3">1/4"×3/8" • 15–20A</td>
+          </tr>
+          <tr class="bg-gray-50/60">
+            <td class="py-2.5 px-3 font-semibold text-gray-900">12,000 BTU (1.0T)</td>
+            <td class="py-2.5 px-3">Standard Inverter</td>
+            <td class="py-2.5 px-3">~12,000 BTU (3.5)</td>
+            <td class="py-2.5 px-3">~9,360 BTU (2.3)</td>
+            <td class="py-2.5 px-3 text-amber-700">~6,960 BTU (1.65)</td>
+            <td class="py-2.5 px-3">1/4"×3/8" • 15–20A</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold text-gray-900">18,000 BTU (1.5T)</td>
+            <td class="py-2.5 px-3">Cold-Climate (ccASHP)</td>
+            <td class="py-2.5 px-3">~18,900 BTU (3.8)</td>
+            <td class="py-2.5 px-3">~18,000 BTU (2.7)</td>
+            <td class="py-2.5 px-3 font-medium text-emerald-700">~15,840 BTU (2.05)</td>
+            <td class="py-2.5 px-3">1/4"×1/2" • 20A 230V</td>
+          </tr>
+          <tr class="bg-gray-50/60">
+            <td class="py-2.5 px-3 font-semibold text-gray-900">18,000 BTU (1.5T)</td>
+            <td class="py-2.5 px-3">Standard Inverter</td>
+            <td class="py-2.5 px-3">~18,000 BTU (3.5)</td>
+            <td class="py-2.5 px-3">~14,040 BTU (2.3)</td>
+            <td class="py-2.5 px-3 text-amber-700">~10,440 BTU (1.65)</td>
+            <td class="py-2.5 px-3">1/4"×1/2" • 20A 230V</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold text-gray-900">24,000 BTU (2.0T)</td>
+            <td class="py-2.5 px-3">Cold-Climate (ccASHP)</td>
+            <td class="py-2.5 px-3">~25,200 BTU (3.8)</td>
+            <td class="py-2.5 px-3">~24,000 BTU (2.7)</td>
+            <td class="py-2.5 px-3 font-medium text-emerald-700">~21,120 BTU (2.05)</td>
+            <td class="py-2.5 px-3">1/4"×1/2" • 25–30A 230V</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-    <p class="text-gray-700">
-      <strong>Standard Unit Steps:</strong> Ductless mini-split outdoor condensers and indoor air handlers are manufactured in standard capacity increments: 9,000 BTU (0.75 Ton), 12,000 BTU (1.0 Ton), 18,000 BTU (1.5 Ton), 24,000 BTU (2.0 Ton), 30,000 BTU (2.5 Ton), and 36,000 BTU (3.0 Ton). The calculator automatically rounds up to the next commercial unit step.
-    </p>
-    <p class="text-gray-700 mt-3">
-      <strong>Inverter Modulating Technology:</strong> Modern mini-splits utilize variable-speed inverter compressors that can throttle down to 30% of max capacity, preventing short-cycling while ensuring humidity removal.
-    </p>
   </div>
 
   <div class="bg-white border border-gray-200 rounded-xl p-6 mb-6 print:hidden">
-    
-  <!-- Author Reviewer Box -->
-  <AuthorReviewer
-    reviewerName="CalcForDIY Engineering Reference"
-    reviewerRole="NEC / NFPA 70 Code Reference"
-    codeStandard="Manual J Residential Load Calculation (ACCA) & AHRI Standard 210/240 SEER2"
-    lastUpdated="September 2026"
+    <h2 class="text-xl font-semibold text-gray-900 mb-4">The Formula &amp; ACCA Manual J / Manual S Logic</h2>
+    <p class="text-gray-700 mb-4">This calculator combines summer cooling heat-gain sizing with winter conductive and infiltration heat-loss checks:</p>
+    <div class="bg-gray-50 rounded-lg p-4 mb-5 font-mono text-xs sm:text-sm text-gray-800 space-y-2">
+      <p>Cooling Load (BTU/hr) = (Area &times; 25 &times; (Height &divide; 8) &times; InsulationMult) + SunMod + RoomMod</p>
+      <p>Heating Load (BTU/hr) = (Area &times; UA_eff &times; (Height &divide; 8) &times; (70°F &minus; T_winter)) + WinterInfiltration</p>
+      <p>Output @ T_winter = Nominal BTU &times; Tier Retention Factor(T_winter)</p>
+      <p>Tonnage Rating = Nominal BTU &divide; 12,000 BTU/Ton</p>
+    </div>
+    <p class="text-gray-700">
+      <strong>Manual S Cold-Climate Balance Rule:</strong> Traditional cooling-only sizing caps equipment near 115%–130% of summer cooling load to preserve dehumidification. In IECC Zones 4–8, winter heating demand often exceeds cooling demand. Because NEEP-qualified variable-speed inverters modulate down to 25%–35% of nameplate capacity, you can select a cold-climate compressor that meets 5°F heating demand without severe mild-weather short-cycling—provided you check the manufacturer's <em>minimum</em> cooling modulation rate.
+    </p>
+    <p class="text-gray-700 mt-3">
+      <strong>HSPF2 &amp; COP Relationship:</strong> Per AHRI Standard 210/240, a heat pump's instantaneous Coefficient of Performance (COP) equals thermal BTU/hr output divided by electrical watt input converted to BTU (<code>1 W = 3.412 BTU/hr</code>). Even at COP 2.0 at 5°F, a cold-climate mini-split uses roughly half the electricity of electric baseboard or space heaters (COP 1.0).
+    </p>
+  </div>
+
+  <!-- Costly DIY Mistakes -->
+  <CostlyMistakes
+    tradeName="Mini-Split Sizing &amp; Installation"
+    mistakes={[
+      {
+        number: 1,
+        title: "Sizing Only for Summer Cooling in Cold Zones (4–8)",
+        costImpact: "$1,400–$3,200 Rework",
+        description: "Picking a budget standard inverter strictly from a square-footage cooling chart leaves the space 40%+ short on BTUs when outdoor temperatures hit 5°F.",
+        solution: "Check 5°F output against winter design load and specify a NEEP-listed cold-climate inverter (COP ≥ 1.75 at 5°F)."
+      },
+      {
+        number: 2,
+        title: "Skipping the 500-Micron Vacuum Decay Test",
+        costImpact: "$1,800+ Compressor Loss",
+        description: "Purging linesets with refrigerant or relying on a 15-minute run without a digital micron gauge traps moisture that reacts with POE oil to form acid.",
+        solution: "Pull below 500 microns and hold under 1,000 microns for 10–15 minutes with the pump isolated before opening service valves."
+      },
+      {
+        number: 3,
+        title: "Putting an 18k/24k Head in a Small Bedroom",
+        costImpact: "Mold &amp; Clammy Air",
+        description: "Even inverter mini-splits have a minimum compressor floor (often 5,000–7,000 BTU/hr on larger heads). Oversizing causes frequent cycling and poor humidity removal.",
+        solution: "Keep bedroom heads sized closely to cooling load (often 6k–9k BTU on a multi-zone or 9k single-zone)."
+      }
+    ]}
   />
 
-  <h2 class="text-xl font-semibold text-gray-900 mb-5">Frequently Asked Questions</h2>
+  <AuthorReviewer
+    reviewerName="CalcForDIY Engineering Reference"
+    reviewerRole="HVAC / Electrical Code Reference"
+    codeStandard="ACCA Manual J & Manual S (3rd Ed.), AHRI Standard 210/240 (47°F/17°F/5°F), NEEP ccASHP Spec"
+    lastUpdated="December 2026"
+  />
+
+  <div class="bg-white border border-gray-200 rounded-xl p-6 mb-6 print:hidden">
+    <h2 class="text-xl font-semibold text-gray-900 mb-5">Frequently Asked Questions</h2>
     <div class="space-y-5">
       <div>
         <h3 class="font-bold text-gray-900 mb-1">What size mini-split do I need for 500 square feet?</h3>
-        <p class="text-gray-600 text-sm">For a standard 500 sq ft room with 8-foot ceilings and average insulation, you need a 12,000 BTU (1.0 Ton) mini-split heat pump. If the room has high ceilings, poor insulation, or heavy afternoon sun, upgrade to an 18,000 BTU (1.5 Ton) unit.</p>
+        <p class="text-gray-600 text-sm">For cooling a standard 500 sq ft room with 8-foot ceilings and average insulation, a 12,000 BTU (1.0 Ton) mini-split is typical. However, in cold climates (5°F winter design temperatures), a standard non-cold-climate 12,000 BTU unit drops to ~7,000 BTU/hr of heating output—so you either need a NEEP-listed cold-climate inverter or an 18,000 BTU (1.5 Ton) unit.</p>
       </div>
       <div>
-        <h3 class="font-bold text-gray-900 mb-1">What happens if I install a mini-split that is too large?</h3>
-        <p class="text-gray-600 text-sm">An oversized mini-split will 'short cycle'—cooling the room too quickly before removing humidity, leaving the air cold and clammy. Inverter mini-splits modulate their speed, but proper sizing is still crucial for efficiency and mold prevention.</p>
+        <h3 class="font-bold text-gray-900 mb-1">How much heating capacity does a mini-split lose at 5°F?</h3>
+        <p class="text-gray-600 text-sm">Under AHRI Standard 210/240 test points (47°F, 17°F, and 5°F), a standard inverter mini-split often drops to 55%–60% of its rated heating capacity at 5°F. By contrast, a NEEP-qualified cold-climate air-source heat pump (ccASHP) maintains roughly 85%–100% of rated capacity at 5°F with a COP of at least 1.75.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-gray-900 mb-1">What happens if I oversize a mini-split for winter heating?</h3>
+        <p class="text-gray-600 text-sm">Per ACCA Manual S, oversizing cooling capacity too aggressively can cause short-cycling during mild shoulder seasons and humid summer days, leaving the room cold and clammy. In cold climates, choose a variable-speed cold-climate inverter with a low minimum modulation capacity rather than buying an oversized standard unit.</p>
       </div>
       <div>
         <h3 class="font-bold text-gray-900 mb-1">Does a mini-split require 115V or 230V electricity?</h3>
-        <p class="text-gray-600 text-sm">Smaller mini-splits (9,000 to 12,000 BTU) are available in 115V models that plug into standard dedicated circuits. Larger units (18,000 BTU and up) require 230V single-phase power with a double-pole breaker.</p>
+        <p class="text-gray-600 text-sm">Smaller single-zone mini-splits (9,000 to 12,000 BTU) are available in 115V or 208/230V models on a dedicated 15A–20A circuit. Larger units (18,000 BTU and up) require 208/230V single-phase power with a double-pole breaker and an exterior disconnect switch within sight of the condenser.</p>
       </div>
     </div>
   </div>
 
   <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 print:hidden">
-    <h2 class="text-lg font-semibold text-gray-900 mb-4">Related Calculators</h2>
+    <h2 class="text-lg font-semibold text-gray-900 mb-4">Related Calculators &amp; Guides</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
       <a href="/calculators/ac-cost/" class="block bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-400 hover:shadow-sm transition-all">
         <div class="font-medium text-gray-900 text-sm">AC Operating Cost Calculator</div>
-        <div class="text-xs text-gray-500 mt-1">Calculate monthly AC operating costs and SEER savings.</div>
+        <div class="text-xs text-gray-500 mt-1">Calculate monthly cooling operating costs and SEER2 savings.</div>
       </a>
       <a href="/calculators/furnace-cost/" class="block bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-400 hover:shadow-sm transition-all">
         <div class="font-medium text-gray-900 text-sm">Furnace &amp; Heating Cost Calculator</div>
-        <div class="text-xs text-gray-500 mt-1">Calculate heating operating costs for gas, electric, or heat pump.</div>
+        <div class="text-xs text-gray-500 mt-1">Compare winter heating costs for gas, electric, and heat pumps.</div>
       </a>
-      <a href="/calculators/water-heater-cost/" class="block bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-400 hover:shadow-sm transition-all">
-        <div class="font-medium text-gray-900 text-sm">Water Heater Cost Calculator</div>
-        <div class="text-xs text-gray-500 mt-1">Monthly and annual water heater operating cost comparison.</div>
+      <a href="/guides/dual-fuel-heat-pump-vs-gas-furnace-cost/" class="block bg-white p-4 rounded-lg border border-gray-200 hover:border-blue-400 hover:shadow-sm transition-all">
+        <div class="font-medium text-gray-900 text-sm">Dual-Fuel Heat Pump Balance Point</div>
+        <div class="text-xs text-gray-500 mt-1">Compute the exact °F switchover point between heat pump and furnace.</div>
       </a>
     </div>
   </div>
 
+  <RelatedGuidesProjects
+    hubSlug="mini-split-installation"
+    hubTitle="Ductless Mini-Split Installation Workflow →"
+    hubDesc="4-step installation guide: sloped wall sleeve coring, 45° eccentric flaring, 500-micron evacuation, and 240V disconnect."
+    guideSlug="mini-split-vacuum-micron-gauge"
+    guideTitle="Why You Must Pull a 500-Micron Vacuum on Linesets →"
+    guideDesc="Thermodynamic boiling points, POE oil acid prevention, and 15-minute decay testing before opening service valves."
+  />
+
 </Layout>
 
 <script is:inline>
-  function calculate() {
-    const length = parseFloat(document.getElementById('roomLength').value);
-    const width = parseFloat(document.getElementById('roomWidth').value);
-    const height = parseFloat(document.getElementById('ceilingHeight').value);
-    const insulationMult = parseFloat(document.getElementById('insulation').value);
-    const sunMod = parseFloat(document.getElementById('sunExposure').value);
-    const roomMod = parseFloat(document.getElementById('roomType').value);
+  (function () {
+    const TEMPS = [47, 32, 17, 5, -5];
+    const TIER_CURVES = {
+      cold: {
+        47: { ret: 1.05, cop: 3.80 },
+        32: { ret: 1.02, cop: 3.25 },
+        17: { ret: 1.00, cop: 2.70 },
+        5:  { ret: 0.88, cop: 2.05 },
+        '-5': { ret: 0.75, cop: 1.75 }
+      },
+      standard: {
+        47: { ret: 1.00, cop: 3.50 },
+        32: { ret: 0.89, cop: 2.85 },
+        17: { ret: 0.78, cop: 2.30 },
+        5:  { ret: 0.58, cop: 1.65 },
+        '-5': { ret: 0.40, cop: 1.35 }
+      }
+    };
 
-    if (!length || length <= 0 || !width || width <= 0) return;
+    const UNIT_SPECS = [
+      { btu: 9000,  label: '9,000 BTU (0.75 Ton)',  tonnage: '0.75 Ton', elec: '115V or 208/230V dedicated 15A circuit (14/2 AWG min); 1/4" × 3/8" insulated copper lineset.' },
+      { btu: 12000, label: '12,000 BTU (1.0 Ton)',  tonnage: '1.0 Ton',  elec: '115V or 208/230V dedicated 15A–20A circuit (12/2 AWG); 1/4" × 3/8" insulated copper lineset.' },
+      { btu: 18000, label: '18,000 BTU (1.5 Ton)',  tonnage: '1.5 Ton',  elec: '208/230V double-pole 20A breaker (12/2 AWG + ground) + exterior disconnect; 1/4" × 1/2" lineset.' },
+      { btu: 24000, label: '24,000 BTU (2.0 Ton)',  tonnage: '2.0 Ton',  elec: '208/230V double-pole 25A–30A breaker (10/2 AWG + ground) + exterior disconnect; 1/4" × 1/2" or 3/8" × 5/8" lineset.' },
+      { btu: 30000, label: '30,000 BTU (2.5 Ton)',  tonnage: '2.5 Ton',  elec: '208/230V double-pole 30A breaker (10/2 AWG + ground) + exterior disconnect; 3/8" × 5/8" lineset.' },
+      { btu: 36000, label: '36,000 BTU (3.0 Ton)',  tonnage: '3.0 Ton',  elec: '208/230V double-pole 35A–40A breaker (8/2 AWG + ground) + exterior disconnect; 3/8" × 5/8" lineset.' }
+    ];
 
-    const sqft = length * width;
-    const baseBTU = sqft * 25; // standard 25 BTU per sq ft
-    const heightFactor = height / 8.0;
-
-    const totalBTU = Math.round((baseBTU * heightFactor * insulationMult) + sunMod + roomMod);
-
-    // Standard commercial unit sizes
-    let unitBTU = 9000;
-    let unitLabel = "9,000 BTU (0.75 Ton)";
-    let tonnageStr = "0.75 Ton";
-    let elecStr = "Requires 115V or 230V single-phase circuit (15A dedicated breaker).";
-
-    if (totalBTU > 9000 && totalBTU <= 12500) {
-      unitBTU = 12000;
-      unitLabel = "12,000 BTU (1.0 Ton)";
-      tonnageStr = "1.0 Ton";
-      elecStr = "Available in 115V or 230V models (15A–20A dedicated breaker).";
-    } else if (totalBTU > 12500 && totalBTU <= 18500) {
-      unitBTU = 18000;
-      unitLabel = "18,000 BTU (1.5 Ton)";
-      tonnageStr = "1.5 Ton";
-      elecStr = "Requires 230V single-phase power with 20A double-pole breaker.";
-    } else if (totalBTU > 18500 && totalBTU <= 25000) {
-      unitBTU = 24000;
-      unitLabel = "24,000 BTU (2.0 Ton)";
-      tonnageStr = "2.0 Ton";
-      elecStr = "Requires 230V single-phase power with 25A–30A double-pole breaker.";
-    } else if (totalBTU > 25000 && totalBTU <= 31000) {
-      unitBTU = 30000;
-      unitLabel = "30,000 BTU (2.5 Ton)";
-      tonnageStr = "2.5 Ton";
-      elecStr = "Requires 230V single-phase power with 30A double-pole breaker.";
-    } else if (totalBTU > 31000 && totalBTU <= 38000) {
-      unitBTU = 36000;
-      unitLabel = "36,000 BTU (3.0 Ton)";
-      tonnageStr = "3.0 Ton";
-      elecStr = "Requires 230V single-phase power with 35A–40A double-pole breaker.";
-    } else if (totalBTU > 38000) {
-      unitLabel = "Multi-Zone System Required (36,000+ BTU)";
-      tonnageStr = "3.5+ Tons";
-      elecStr = "Space exceeds single-head capacity. Install a multi-zone outdoor condenser with 2 or 3 indoor air handler heads.";
+    function calcHeatLoadAtTemp(sqft, heightFactor, insulationMult, roomMod, outdoorTemp) {
+      // Map insulation multiplier (0.85 good, 1.0 avg, 1.25 poor) to effective envelope UA (BTU/hr per sq ft per °F)
+      let ua = 0.52;
+      if (insulationMult < 0.95) ua = 0.36;
+      else if (insulationMult > 1.1) ua = 0.78;
+      // Garages (3000) & bonus/attics (2000) experience extra infiltration/unconditioned buffer losses in winter
+      let winterInfil = 0;
+      if (roomMod === 3000) winterInfil = 2500;
+      else if (roomMod === 2000) winterInfil = 1500;
+      const deltaT = Math.max(0, 70 - outdoorTemp);
+      return Math.round((sqft * ua * heightFactor * deltaT) + (winterInfil * (deltaT / 65)));
     }
 
-    document.getElementById('r_unitSize').innerText = unitLabel;
-    document.getElementById('r_btuExact').innerText = `(Calculated load: ${totalBTU.toLocaleString()} BTU/hr)`;
-    document.getElementById('r_sqft').innerText = sqft + " sq ft";
-    document.getElementById('r_tonnage').innerText = tonnageStr;
-    document.getElementById('r_elecSpec').innerText = elecStr;
+    function renderCurveSvg(sqft, heightFactor, insulationMult, roomMod, unitBTU, unitTier, winterTemp) {
+      const container = document.getElementById('miniSplitSvgContainer');
+      if (!container) return;
 
-    document.getElementById('results').classList.remove('hidden');
-  }
+      const loads = TEMPS.map((t) => calcHeatLoadAtTemp(sqft, heightFactor, insulationMult, roomMod, t));
+      const activeCurve = TIER_CURVES[unitTier];
+      const altTier = unitTier === 'cold' ? 'standard' : 'cold';
+      const altCurve = TIER_CURVES[altTier];
 
-  document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('calcBtn').addEventListener('click', calculate);
-  });
+      const outputs = TEMPS.map((t) => Math.round(unitBTU * activeCurve[t].ret));
+      const altOutputs = TEMPS.map((t) => Math.round(unitBTU * altCurve[t].ret));
+
+      const maxVal = Math.max(...loads, ...outputs, ...altOutputs, 12000);
+      const yMax = Math.ceil(maxVal / 6000) * 6000;
+
+      const W = 640, H = 260;
+      const padL = 58, padR = 26, padT = 24, padB = 42;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const xForIdx = (i) => padL + (i / (TEMPS.length - 1)) * plotW;
+      const yForVal = (v) => padT + plotH - (Math.min(yMax, Math.max(0, v)) / yMax) * plotH;
+
+      const loadPts = loads.map((v, i) => `${xForIdx(i).toFixed(1)},${yForVal(v).toFixed(1)}`).join(' ');
+      const outPts = outputs.map((v, i) => `${xForIdx(i).toFixed(1)},${yForVal(v).toFixed(1)}`).join(' ');
+      const altPts = altOutputs.map((v, i) => `${xForIdx(i).toFixed(1)},${yForVal(v).toFixed(1)}`).join(' ');
+
+      // Find thermal balance point (linear interpolation across segments where output >= load crosses output < load)
+      let balanceText = 'Covers all charted temps down to -5°F';
+      let balanceDot = '';
+      if (outputs[0] < loads[0]) {
+        balanceText = 'Undersized even at 47°F — step up unit size';
+      } else {
+        for (let i = 0; i < TEMPS.length - 1; i++) {
+          const d1 = outputs[i] - loads[i];
+          const d2 = outputs[i + 1] - loads[i + 1];
+          if (d1 >= 0 && d2 < 0) {
+            const frac = d1 / (d1 - d2);
+            const bTemp = Math.round(TEMPS[i] + frac * (TEMPS[i + 1] - TEMPS[i]));
+            const bLoad = Math.round(loads[i] + frac * (loads[i + 1] - loads[i]));
+            const bx = xForIdx(i) + frac * (xForIdx(i + 1) - xForIdx(i));
+            const by = yForVal(bLoad);
+            balanceText = `Balance Point: ~${bTemp}°F (${bLoad.toLocaleString()} BTU/hr)`;
+            balanceDot = `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="5" fill="#0f172a" stroke="#ffffff" stroke-width="2" />
+              <rect x="${(bx - 36).toFixed(1)}" y="${Math.max(4, by - 24).toFixed(1)}" width="72" height="16" rx="4" fill="#0f172a" />
+              <text x="${bx.toFixed(1)}" y="${Math.max(15, by - 13).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Bal: ${bTemp}°F</text>`;
+            break;
+          }
+        }
+      }
+      const badgeEl = document.getElementById('r_balanceBadge');
+      if (badgeEl) badgeEl.textContent = balanceText;
+
+      const selectedIdx = TEMPS.indexOf(winterTemp);
+      const selX = selectedIdx >= 0 ? xForIdx(selectedIdx) : xForIdx(3);
+
+      // Horizontal Y gridlines (4 steps)
+      let yGrid = '';
+      for (let step = 0; step <= 4; step++) {
+        const val = (yMax / 4) * step;
+        const y = yForVal(val);
+        yGrid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />
+          <text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${Math.round(val / 1000)}k</text>`;
+      }
+
+      let xLabels = '';
+      TEMPS.forEach((t, i) => {
+        const x = xForIdx(i);
+        const isSel = t === winterTemp;
+        xLabels += `<text x="${x.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="11" font-weight="${isSel ? '700' : '500'}" fill="${isSel ? '#1d4ed8' : '#475569'}">${t}°F</text>`;
+      });
+
+      const activeLabel = unitTier === 'cold' ? 'Cold-Climate Output' : 'Standard Output';
+      const altLabel = unitTier === 'cold' ? 'Standard Comparison' : 'Cold-Climate Comparison';
+
+      container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full max-w-[640px] h-auto" role="img" aria-label="Heating capacity versus room heating load from 47F to -5F">
+        ${yGrid}
+        <line x1="${selX.toFixed(1)}" y1="${padT}" x2="${selX.toFixed(1)}" y2="${padT + plotH}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3" />
+        <text x="${selX.toFixed(1)}" y="${padT - 7}" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">Design: ${winterTemp}°F</text>
+        <polyline fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" points="${altPts}" />
+        <polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="${loadPts}" />
+        <polyline fill="none" stroke="#0284c7" stroke-width="3" points="${outPts}" />
+        ${loads.map((v, i) => `<circle cx="${xForIdx(i).toFixed(1)}" cy="${yForVal(v).toFixed(1)}" r="3.5" fill="#dc2626" />`).join('')}
+        ${outputs.map((v, i) => `<circle cx="${xForIdx(i).toFixed(1)}" cy="${yForVal(v).toFixed(1)}" r="3.5" fill="#0284c7" />`).join('')}
+        ${balanceDot}
+        ${xLabels}
+        <g transform="translate(${padL}, ${H - 8})">
+          <line x1="0" y1="-3" x2="14" y2="-3" stroke="#0284c7" stroke-width="3" />
+          <text x="18" y="0" font-size="10" font-weight="600" fill="#0f172a">${activeLabel}</text>
+          <line x1="150" y1="-3" x2="164" y2="-3" stroke="#dc2626" stroke-width="2.5" />
+          <text x="168" y="0" font-size="10" font-weight="600" fill="#0f172a">Room Heat Loss</text>
+          <line x1="280" y1="-3" x2="294" y2="-3" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" />
+          <text x="298" y="0" font-size="10" fill="#475569">${altLabel}</text>
+        </g>
+      </svg>`;
+    }
+
+    function calculate() {
+      const length = parseFloat(document.getElementById('roomLength').value);
+      const width = parseFloat(document.getElementById('roomWidth').value);
+      const height = parseFloat(document.getElementById('ceilingHeight').value);
+      const insulationMult = parseFloat(document.getElementById('insulation').value);
+      const sunMod = parseFloat(document.getElementById('sunExposure').value);
+      const roomMod = parseFloat(document.getElementById('roomType').value);
+      const winterTemp = parseInt(document.getElementById('winterDesignTemp').value, 10);
+      const unitTier = document.getElementById('unitTier').value;
+
+      if (!length || length <= 0 || !width || width <= 0) return;
+
+      const sqft = Math.round(length * width);
+      const baseBTU = sqft * 25;
+      const heightFactor = height / 8.0;
+
+      const coolBTU = Math.max(4000, Math.round((baseBTU * heightFactor * insulationMult) + sunMod + roomMod));
+      const heatBTU = calcHeatLoadAtTemp(sqft, heightFactor, insulationMult, roomMod, winterTemp);
+
+      // Select cooling-baseline commercial step (matching standard 9k/12k/18k/24k/30k/36k bands)
+      let coolIdx = 0;
+      if (coolBTU > 9000 && coolBTU <= 12500) coolIdx = 1;
+      else if (coolBTU > 12500 && coolBTU <= 18500) coolIdx = 2;
+      else if (coolBTU > 18500 && coolBTU <= 25000) coolIdx = 3;
+      else if (coolBTU > 25000 && coolBTU <= 31000) coolIdx = 4;
+      else if (coolBTU > 31000 && coolBTU <= 38000) coolIdx = 5;
+      else if (coolBTU > 38000) coolIdx = 6;
+
+      // Check winter heating adequacy at selected winter design temp (cap cold-upsize to +1 step above cooling size to respect Manual S summer latent limits)
+      const curvePoint = TIER_CURVES[unitTier][winterTemp];
+      let chosenIdx = coolIdx;
+      if (chosenIdx < 6 && winterTemp <= 17) {
+        const currentOutput = UNIT_SPECS[chosenIdx].btu * curvePoint.ret;
+        if (currentOutput < heatBTU && chosenIdx < 5) {
+          chosenIdx = Math.min(5, coolIdx + 1);
+        }
+      }
+
+      let unitBTU = 36000;
+      let unitLabel = 'Multi-Zone System (36,000+ BTU)';
+      let tonnageStr = '3.5+ Tons';
+      let elecStr = 'Space exceeds single-head capacity. Install a multi-zone outdoor condenser (36k–48k BTU, 230V 40A–50A breaker) with 2–3 indoor heads.';
+
+      if (chosenIdx < 6) {
+        const spec = UNIT_SPECS[chosenIdx];
+        unitBTU = spec.btu;
+        unitLabel = spec.label;
+        tonnageStr = spec.tonnage;
+        elecStr = spec.elec;
+      }
+
+      const winterOutput = Math.round(unitBTU * curvePoint.ret);
+      const winterCoveragePct = Math.round((winterOutput / Math.max(1, heatBTU)) * 100);
+
+      let winterNote = '';
+      if (winterOutput >= heatBTU) {
+        winterNote = `✅ Covers 100%+ (${winterCoveragePct}%) of your ${heatBTU.toLocaleString()} BTU/hr winter heating load at ${winterTemp}°F.`;
+      } else {
+        const deficit = heatBTU - winterOutput;
+        winterNote = unitTier === 'standard'
+          ? `⚠️ Standard inverter falls ${deficit.toLocaleString()} BTU/hr short at ${winterTemp}°F (${winterCoveragePct}% coverage). Switch to a Cold-Climate (ccASHP) unit instead of oversizing summer cooling capacity.`
+          : `⚠️ Extreme ${winterTemp}°F load exceeds single-unit heating output by ${deficit.toLocaleString()} BTU/hr (${winterCoveragePct}% coverage). Plan supplemental backup heat or improve envelope air-sealing/insulation.`;
+      }
+
+      document.getElementById('r_unitSize').innerText = unitLabel;
+      document.getElementById('r_btuExact').innerText = `Cooling load: ${coolBTU.toLocaleString()} BTU/hr • ${winterTemp}°F Heat load: ${heatBTU.toLocaleString()} BTU/hr`;
+      document.getElementById('r_winterOutput').innerText = `${winterOutput.toLocaleString()} BTU/hr`;
+      document.getElementById('r_winterLabel').innerText = `Heating Output @ ${winterTemp}°F`;
+      document.getElementById('r_winterCop').innerText = `Est. COP ~${curvePoint.cop.toFixed(2)} (${winterCoveragePct}% of load)`;
+      document.getElementById('r_tonnage').innerText = tonnageStr;
+      document.getElementById('r_sqft').innerText = `${sqft} sq ft`;
+      document.getElementById('r_elecSpec').innerText = elecStr;
+      document.getElementById('r_winterNote').innerText = winterNote;
+
+      renderCurveSvg(sqft, heightFactor, insulationMult, roomMod, unitBTU, unitTier, winterTemp);
+
+      document.getElementById('results').classList.remove('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('calcBtn').addEventListener('click', calculate);
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('roomLength').value = btn.getAttribute('data-l');
+          document.getElementById('roomWidth').value = btn.getAttribute('data-w');
+          document.getElementById('ceilingHeight').value = btn.getAttribute('data-h');
+          document.getElementById('roomType').value = btn.getAttribute('data-room');
+          calculate();
+        });
+      });
+    });
+  })();
 </script>

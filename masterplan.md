@@ -3,7 +3,7 @@
 **Attention All AI Agents:** Read this entire document to understand the context, architecture, rules, and roadmap for the `calcfordiy.com` project before making any changes.
 
 *Goal: Stable traffic, 100 calculators, and monetization within 2 months.*
-*Last updated: December 13, 2026*
+*Last updated: December 17, 2026*
 
 ---
 
@@ -228,7 +228,7 @@ Target: **78 Live Tools → 100 Flagship Calculators** (+22 New Tools)
 - `[x]` Calculator search bar on homepage (both above-the-fold Hero Quick Finder `#heroCalcSearch` + full bottom directory `#calcSearch`)
 - `[x]` "Compare two options" mode (AC and Furnace Cost calculators)
 - `[x]` GA4 engagement event tracking (`calculator_used`, `calculate_button_click`, `copy_shopping_list`, `page_helpful`, `save_project_estimate`, `share_estimate_link`)
-- `[x]` Live SVG cut diagram (55 calculators including Stair Stringers, Miter Saw, Retaining Wall, Paver Layers, Rebar Grid, Framing Studs)
+- `[x]` Live SVG cut diagram (56 calculators including Stair Stringers, Miter Saw, Retaining Wall, Paver Layers, Rebar Grid, Framing Studs, Mini-Split Cold-Climate Curve)
 - `[x]` One-click `📋 Copy Shopping List`, `➕ Save to Project List`, and `🔗 Share Estimate Link` (URL `?c_*` hydration) on calculator results
 - `[x]` Cross-calculator saved `"My Project Shopping List"` drawer (`localStorage['calcfordiy_project_list']`) with interactive checkboxes, persistent notes, and one-click CSV export in `Layout.astro`
 - `[x]` Client-side `calcfordiy_recent_calcs` tracking & `#heroRecentCalcs` homepage quick-resume bar
@@ -240,7 +240,8 @@ Target: **78 Live Tools → 100 Flagship Calculators** (+22 New Tools)
 - `[ ]` "Email my results"
 - `[ ]` Dark mode toggle
 - `[x]` IndexNow protocol (`public/bcc69aeaeb73878d6444700e094c23bf.txt` + `scripts/indexnow-ping.mjs`) for automated Bing/DuckDuckGo/IndexNow pings
-- `[x]` Editorial natural-headline standard (`AGENTS.md` + `21` rewritten Field Journal titles preserving slugs) & twice-weekly scheduled audit/publish automation loop (`Mon 10:00 AM` audit, `Thu 10:00 AM` build/publish)
+- `[x]` **Editorial natural-headline standard (`AGENTS.md` + `21` rewritten Field Journal titles preserving slugs) & twice-weekly scheduled audit/publish automation loop (`Mon 10:00 AM` audit, `Thu 10:00 AM` build/publish)**
+- `[x]` **Cold-Climate Heat Pump Upgrade (`Dec 17, 2026`)**: Upgraded `/calculators/mini-split-sizing/` (`title` trimmed `73 -> 57` chars) with AHRI 210/240 (`47°F/17°F/5°F`) & NEEP ccASHP capacity/COP derating curves, live SVG thermal balance point chart, quick room presets, lookup table, `FieldNote`, `CostlyMistakes`, and `<RelatedGuidesProjects>`.
 
 ---
 
